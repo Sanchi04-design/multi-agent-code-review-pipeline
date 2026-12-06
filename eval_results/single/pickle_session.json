@@ -1,0 +1,40 @@
+{
+  "case": "pickle_session",
+  "config": "single",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/session.py",
+      "line_start": 12,
+      "line_end": 12,
+      "category": "security",
+      "severity": "critical",
+      "confidence": 1.0,
+      "explanation": "Using pickle.loads() to deserialize data from a user-supplied session cookie introduces a severe Remote Code Execution (RCE) vulnerability. An attacker can craft a malicious pickled payload inside the cookie to execute arbitrary code on the server.",
+      "suggested_fix": "Revert back to a safe serialization format such as json instead of pickle.",
+      "id": "66e2a3daac00",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": null,
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 1,
+    "prompt_tokens": 653,
+    "completion_tokens": 154,
+    "cost_usd": 0.0005809000000000001,
+    "cost_known": true,
+    "by_name": {
+      "baseline": {
+        "calls": 1,
+        "prompt_tokens": 653,
+        "completion_tokens": 154,
+        "cost_usd": 0.0005809000000000001
+      }
+    }
+  },
+  "duration_s": 1.3,
+  "finished_at": "2026-12-06T11:47:37.858185Z"
+}

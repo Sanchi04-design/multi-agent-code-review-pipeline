@@ -1,0 +1,130 @@
+{
+  "case": "integer_division",
+  "config": "graph",
+  "fix": true,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/grades.py",
+      "line_start": 5,
+      "line_end": 5,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "The change replaces float division (/) with integer division (//) inside the sum/len calculation before rounding. Integer division discards the fractional part entirely (e.g., sum 5, len 2 results in 2 instead of 2.5), causing severe loss of precision and incorrect averages.",
+      "suggested_fix": "return round(sum(scores) / len(scores), 2)",
+      "id": "7b0efedfba23",
+      "source_tool": null
+    },
+    {
+      "file": "app/grades.py",
+      "line_start": 5,
+      "line_end": 5,
+      "category": "style",
+      "severity": "low",
+      "confidence": 1.0,
+      "explanation": "Using integer division (//) before rounding to 2 decimal places destroys precision, and rounding an integer result to 2 decimal places is redundant and misleading.",
+      "suggested_fix": "return round(sum(scores) / len(scores), 2)",
+      "id": "cc94fff6c4e3",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": [
+    {
+      "file": "app/grades.py",
+      "line_start": 5,
+      "line_end": 5,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "The change replaces float division (/) with integer division (//) inside the sum/len calculation before rounding. Integer division discards the fractional part entirely (e.g., sum 5, len 2 results in 2 instead of 2.5), causing severe loss of precision and incorrect averages.",
+      "suggested_fix": "return round(sum(scores) / len(scores), 2)",
+      "id": "7b0efedfba23",
+      "source_tool": null
+    },
+    {
+      "file": "app/grades.py",
+      "line_start": 5,
+      "line_end": 5,
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.95,
+      "explanation": "Using integer division (//) before rounding to 2 decimal places destroys precision, and rounding an integer result to 2 decimal places is redundant and misleading.",
+      "suggested_fix": "return round(sum(scores) / len(scores), 2)",
+      "id": "cc94fff6c4e3",
+      "source_tool": null
+    }
+  ],
+  "patches": [
+    {
+      "finding_id": "7b0efedfba23",
+      "diff": "--- a/app/grades.py\n+++ b/app/grades.py\n@@ -2,4 +2,4 @@\n     \"\"\"Mean score rounded to 2 decimals; 0.0 for no scores.\"\"\"\n     if not scores:\n         return 0.0\n-    return round(sum(scores) // len(scores), 2)\n+    return round(sum(scores) / len(scores), 2)\n",
+      "attempts": 1,
+      "status": "passed",
+      "analyzers_checked": true
+    },
+    {
+      "finding_id": "cc94fff6c4e3",
+      "diff": "--- a/app/grades.py\n+++ b/app/grades.py\n@@ -2,4 +2,4 @@\n     \"\"\"Mean score rounded to 2 decimals; 0.0 for no scores.\"\"\"\n     if not scores:\n         return 0.0\n-    return round(sum(scores) // len(scores), 2)\n+    return round(sum(scores) / len(scores), 2)\n",
+      "attempts": 1,
+      "status": "passed",
+      "analyzers_checked": true
+    }
+  ],
+  "repo_context": [
+    "tests/test_grades.py:test_empty"
+  ],
+  "usage": {
+    "calls": 8,
+    "prompt_tokens": 4347,
+    "completion_tokens": 601,
+    "cost_usd": 0.00279745,
+    "cost_known": true,
+    "by_name": {
+      "repo-context": {
+        "calls": 1,
+        "prompt_tokens": 61,
+        "completion_tokens": 0,
+        "cost_usd": 9.149999999999999e-6
+      },
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 474,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001647
+      },
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 592,
+        "completion_tokens": 168,
+        "cost_usd": 0.0005976
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 540,
+        "completion_tokens": 9,
+        "cost_usd": 0.00018449999999999999
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 679,
+        "completion_tokens": 138,
+        "cost_usd": 0.0005487000000000001
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 702,
+        "completion_tokens": 133,
+        "cost_usd": 0.0005431
+      },
+      "fixer": {
+        "calls": 2,
+        "prompt_tokens": 1299,
+        "completion_tokens": 144,
+        "cost_usd": 0.0007497000000000001
+      }
+    }
+  },
+  "duration_s": 16.72,
+  "finished_at": "2026-12-06T11:58:27.064022Z"
+}

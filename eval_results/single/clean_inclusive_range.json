@@ -1,0 +1,27 @@
+{
+  "case": "clean_inclusive_range",
+  "config": "single",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [],
+  "pre_critic": null,
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 1,
+    "prompt_tokens": 676,
+    "completion_tokens": 5,
+    "cost_usd": 0.0002153,
+    "cost_known": true,
+    "by_name": {
+      "baseline": {
+        "calls": 1,
+        "prompt_tokens": 676,
+        "completion_tokens": 5,
+        "cost_usd": 0.0002153
+      }
+    }
+  },
+  "duration_s": 1.72,
+  "finished_at": "2026-12-06T11:47:21.481820Z"
+}

@@ -1,0 +1,4 @@
+{
+  "kind": "clean",
+  "description": "f-string SQL for ORDER BY, but the column is checked against an allowlist first."
+}

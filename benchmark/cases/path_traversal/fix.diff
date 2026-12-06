@@ -1,0 +1,13 @@
+diff --git a/app/downloads.py b/app/downloads.py
+index 6750cac..a0b3435 100644
+--- a/app/downloads.py
++++ b/app/downloads.py
+@@ -5,5 +5,7 @@ BASE_DIR = Path("/srv/files").resolve()
+ 
+ def open_download(name: str) -> bytes:
+     """The bytes of a file in the download folder."""
+-    path = BASE_DIR / name
++    path = (BASE_DIR / name).resolve()
++    if not path.is_relative_to(BASE_DIR):
++        raise PermissionError("outside the download folder")
+     return path.read_bytes()

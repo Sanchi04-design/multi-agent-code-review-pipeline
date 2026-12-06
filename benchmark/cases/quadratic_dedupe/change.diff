@@ -1,0 +1,15 @@
+diff --git a/app/logs.py b/app/logs.py
+index 512ed10..c0a56f8 100644
+--- a/app/logs.py
++++ b/app/logs.py
+@@ -1,9 +1,7 @@
+ def unique_lines(lines: list[str]) -> list[str]:
+     """Log lines without repeats, first occurrence first. Logs often have 100k+ lines."""
+-    seen: set[str] = set()
+     result: list[str] = []
+     for line in lines:
+-        if line not in seen:
+-            seen.add(line)
++        if line not in result:
+             result.append(line)
+     return result

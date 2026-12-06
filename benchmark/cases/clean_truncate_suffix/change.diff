@@ -1,0 +1,40 @@
+diff --git a/app/text.py b/app/text.py
+index 8a08874..d7fc50d 100644
+--- a/app/text.py
++++ b/app/text.py
+@@ -1,7 +1,10 @@
+-def truncate(text: str, limit: int) -> str:
++def truncate(text: str, limit: int, suffix: str = "") -> str:
++    """Shorten text to at most `limit` characters, ending with `suffix` when it is cut."""
+     if len(text) <= limit:
+         return text
+-    return text[:limit]
++    if limit <= len(suffix):
++        return text[:limit]
++    return text[: limit - len(suffix)] + suffix
+ 
+ 
+ def word_count(text: str) -> int:
+diff --git a/tests/test_text.py b/tests/test_text.py
+index 46d89e7..9b72a41 100644
+--- a/tests/test_text.py
++++ b/tests/test_text.py
+@@ -6,5 +6,18 @@ def test_short_text_is_unchanged() -> None:
+     assert truncate("hello", 10, suffix="...") == "hello"
+ 
+ 
++def test_cut_without_suffix() -> None:
++    assert truncate("hello world", 5) == "hello"
++
++
++def test_cut_with_suffix_fits_the_limit() -> None:
++    assert truncate("hello world", 8, suffix="...") == "hello..."
++    assert len(truncate("hello world", 8, suffix="...")) == 8
++
++
++def test_limit_shorter_than_suffix() -> None:
++    assert truncate("hello world", 2, suffix="...") == "he"
++
++
+ def test_word_count() -> None:
+     assert word_count("a b  c") == 3

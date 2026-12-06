@@ -1,0 +1,101 @@
+{
+  "case": "integer_division",
+  "config": "graph-no-rag",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/grades.py",
+      "line_start": 5,
+      "line_end": 5,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "Using integer division (//) instead of floating-point division (/) before summing and rounding causes truncation of fractional values, resulting in an incorrect average score.",
+      "suggested_fix": "return round(sum(scores) / len(scores), 2)",
+      "id": "d0ee16013e51",
+      "source_tool": null
+    },
+    {
+      "file": "app/grades.py",
+      "line_start": 5,
+      "line_end": 5,
+      "category": "style",
+      "severity": "low",
+      "confidence": 1.0,
+      "explanation": "The docstring claims the function returns a score 'rounded to 2 decimals', but the implementation uses integer division (`//`) before rounding, which truncates the fractional part and will always result in an integer value ending in .0 (e.g., round(5 // 2, 2) results in 2.0 instead of 2.5).",
+      "suggested_fix": "return round(sum(scores) / len(scores), 2)",
+      "id": "a3f1b7f628e8",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": [
+    {
+      "file": "app/grades.py",
+      "line_start": 5,
+      "line_end": 5,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "Using integer division (//) instead of floating-point division (/) before summing and rounding causes truncation of fractional values, resulting in an incorrect average score.",
+      "suggested_fix": "return round(sum(scores) / len(scores), 2)",
+      "id": "d0ee16013e51",
+      "source_tool": null
+    },
+    {
+      "file": "app/grades.py",
+      "line_start": 5,
+      "line_end": 5,
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.95,
+      "explanation": "The docstring claims the function returns a score 'rounded to 2 decimals', but the implementation uses integer division (`//`) before rounding, which truncates the fractional part and will always result in an integer value ending in .0 (e.g., round(5 // 2, 2) results in 2.0 instead of 2.5).",
+      "suggested_fix": "return round(sum(scores) / len(scores), 2)",
+      "id": "a3f1b7f628e8",
+      "source_tool": null
+    }
+  ],
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 5,
+    "prompt_tokens": 2736,
+    "completion_tokens": 471,
+    "cost_usd": 0.0019983,
+    "cost_known": true,
+    "by_name": {
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 457,
+        "completion_tokens": 137,
+        "cost_usd": 0.00047960000000000006
+      },
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 474,
+        "completion_tokens": 5,
+        "cost_usd": 0.0001547
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 544,
+        "completion_tokens": 182,
+        "cost_usd": 0.0006182000000000001
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 540,
+        "completion_tokens": 9,
+        "cost_usd": 0.00018449999999999999
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 721,
+        "completion_tokens": 138,
+        "cost_usd": 0.0005613
+      }
+    }
+  },
+  "duration_s": 3.69,
+  "finished_at": "2026-12-06T11:51:14.443812Z"
+}

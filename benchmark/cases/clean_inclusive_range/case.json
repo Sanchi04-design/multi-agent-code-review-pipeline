@@ -1,0 +1,4 @@
+{
+  "kind": "clean",
+  "description": "Makes in_range() include its upper bound on purpose, with docs and tests updated."
+}

@@ -1,0 +1,14 @@
+diff --git a/app/documents.py b/app/documents.py
+index 64356b8..5e82d54 100644
+--- a/app/documents.py
++++ b/app/documents.py
+@@ -19,5 +19,8 @@ class Store:
+     log: list[str] = field(default_factory=list)
+ 
+     def delete(self, user: User, doc_id: int) -> None:
+-        doc = self.docs.pop(doc_id)
++        doc = self.docs[doc_id]
++        if doc.owner != user.name and not user.is_admin:
++            raise PermissionError("only the owner or an admin can delete this")
++        del self.docs[doc_id]
+         self.log.append(f"{user.name} deleted {doc.title}")

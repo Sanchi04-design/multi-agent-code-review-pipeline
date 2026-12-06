@@ -1,0 +1,99 @@
+{
+  "case": "pickle_session",
+  "config": "graph",
+  "fix": true,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/session.py",
+      "line_start": 12,
+      "line_end": 12,
+      "category": "security",
+      "severity": "critical",
+      "confidence": 1.0,
+      "explanation": "Using pickle.loads to deserialize session cookies received from clients introduces an unsafe deserialization vulnerability. An attacker can craft a malicious pickle payload to execute arbitrary code on the server.",
+      "suggested_fix": "Revert back to a safe serialization format like json instead of pickle.",
+      "id": "dbfa406e0c21",
+      "source_tool": "bandit:B301"
+    }
+  ],
+  "pre_critic": [
+    {
+      "file": "app/session.py",
+      "line_start": 12,
+      "line_end": 12,
+      "category": "security",
+      "severity": "critical",
+      "confidence": 1.0,
+      "explanation": "Using pickle.loads to deserialize session cookies received from clients introduces an unsafe deserialization vulnerability. An attacker can craft a malicious pickle payload to execute arbitrary code on the server.",
+      "suggested_fix": "Revert back to a safe serialization format like json instead of pickle.",
+      "id": "dbfa406e0c21",
+      "source_tool": "bandit:B301"
+    }
+  ],
+  "patches": [
+    {
+      "finding_id": "dbfa406e0c21",
+      "diff": "--- a/app/session.py\n+++ b/app/session.py\n@@ -1,16 +1,16 @@\n import base64\n-import pickle\n+import json\n \n \n def dump_session(data: dict[str, str]) -> str:\n-    return base64.b64encode(pickle.dumps(data)).decode()\n+    return base64.b64encode(json.dumps(data).encode()).decode()\n \n \n def load_session(cookie: str) -> dict[str, str]:\n     \"\"\"Decode a session cookie; raise ValueError if it is not a valid session.\"\"\"\n     try:\n-        data = pickle.loads(base64.b64decode(cookie))\n-    except (pickle.UnpicklingError, ValueError, TypeError) as e:\n+        data = json.loads(base64.b64decode(cookie).decode())\n+    except (json.JSONDecodeError, ValueError, TypeError, UnicodeDecodeError) as e:\n         raise ValueError(\"bad session cookie\") from e\n     if not isinstance(data, dict):\n         raise ValueError(\"bad session cookie\")\n",
+      "attempts": 1,
+      "status": "passed",
+      "analyzers_checked": true
+    }
+  ],
+  "repo_context": [
+    "tests/test_session.py:test_only_json_cookies_are_accepted"
+  ],
+  "usage": {
+    "calls": 7,
+    "prompt_tokens": 4858,
+    "completion_tokens": 583,
+    "cost_usd": 0.0028948,
+    "cost_known": true,
+    "by_name": {
+      "repo-context": {
+        "calls": 1,
+        "prompt_tokens": 134,
+        "completion_tokens": 0,
+        "cost_usd": 0.0000201
+      },
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 639,
+        "completion_tokens": 9,
+        "cost_usd": 0.0002142
+      },
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 809,
+        "completion_tokens": 9,
+        "cost_usd": 0.0002652
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 794,
+        "completion_tokens": 141,
+        "cost_usd": 0.0005907
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 936,
+        "completion_tokens": 9,
+        "cost_usd": 0.0003033
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 711,
+        "completion_tokens": 72,
+        "cost_usd": 0.00039329999999999996
+      },
+      "fixer": {
+        "calls": 1,
+        "prompt_tokens": 835,
+        "completion_tokens": 343,
+        "cost_usd": 0.001108
+      }
+    }
+  },
+  "duration_s": 12.42,
+  "finished_at": "2026-12-06T12:02:40.304425Z"
+}

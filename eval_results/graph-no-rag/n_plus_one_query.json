@@ -1,0 +1,101 @@
+{
+  "case": "n_plus_one_query",
+  "config": "graph-no-rag",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/orders.py",
+      "line_start": 6,
+      "line_end": 13,
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.95,
+      "explanation": "The code replaces a single efficient SQL JOIN query with an N+1 query pattern, which performs poorly for thousands of customers and is unnecessarily convoluted compared to the original implementation.",
+      "suggested_fix": "Revert to the original SQL query using JOIN and GROUP BY.",
+      "id": "588b66963dde",
+      "source_tool": null
+    },
+    {
+      "file": "app/orders.py",
+      "line_start": 7,
+      "line_end": 10,
+      "category": "performance",
+      "severity": "high",
+      "confidence": 0.95,
+      "explanation": "The code was refactored from a single efficient SQL query with a JOIN and GROUP BY into an N+1 query pattern. For thousands of customers, this executes one query to fetch all customers and then an additional query per customer to fetch their orders, causing severe database round-trip overhead.",
+      "suggested_fix": "Revert to using a single SQL query with JOIN and GROUP BY to fetch all totals in one go.",
+      "id": "2e407d8b0ace",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": [
+    {
+      "file": "app/orders.py",
+      "line_start": 6,
+      "line_end": 13,
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.95,
+      "explanation": "The code replaces a single efficient SQL JOIN query with an N+1 query pattern, which performs poorly for thousands of customers and is unnecessarily convoluted compared to the original implementation.",
+      "suggested_fix": "Revert to the original SQL query using JOIN and GROUP BY.",
+      "id": "588b66963dde",
+      "source_tool": null
+    },
+    {
+      "file": "app/orders.py",
+      "line_start": 7,
+      "line_end": 10,
+      "category": "performance",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "The code was refactored from a single efficient SQL query with a JOIN and GROUP BY into an N+1 query pattern. For thousands of customers, this executes one query to fetch all customers and then an additional query per customer to fetch their orders, causing severe database round-trip overhead.",
+      "suggested_fix": "Revert to using a single SQL query with JOIN and GROUP BY to fetch all totals in one go.",
+      "id": "2e407d8b0ace",
+      "source_tool": null
+    }
+  ],
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 5,
+    "prompt_tokens": 3441,
+    "completion_tokens": 467,
+    "cost_usd": 0.0021998,
+    "cost_known": true,
+    "by_name": {
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 617,
+        "completion_tokens": 172,
+        "cost_usd": 0.0006151
+      },
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 600,
+        "completion_tokens": 9,
+        "cost_usd": 0.0002025
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 683,
+        "completion_tokens": 9,
+        "cost_usd": 0.0002274
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 687,
+        "completion_tokens": 140,
+        "cost_usd": 0.0005561
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 854,
+        "completion_tokens": 137,
+        "cost_usd": 0.0005987
+      }
+    }
+  },
+  "duration_s": 50.04,
+  "finished_at": "2026-12-06T11:53:03.599701Z"
+}

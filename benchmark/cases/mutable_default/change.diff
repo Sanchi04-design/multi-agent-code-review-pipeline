@@ -1,0 +1,12 @@
+diff --git a/app/tags.py b/app/tags.py
+index c2ede78..f3efc2e 100644
+--- a/app/tags.py
++++ b/app/tags.py
+@@ -1,6 +1,5 @@
+-def add_tag(tag: str, tags: list[str] | None = None) -> list[str]:
++def add_tag(tag: str, tags: list[str] = []) -> list[str]:
+     """Return the tag list with `tag` added (a new list if none is given)."""
+-    tags = [] if tags is None else tags
+     if tag not in tags:
+         tags.append(tag)
+     return tags

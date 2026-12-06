@@ -1,0 +1,4 @@
+{
+  "kind": "clean",
+  "description": "Adds user-given exclude patterns to a tar command, passed as list arguments (no shell)."
+}

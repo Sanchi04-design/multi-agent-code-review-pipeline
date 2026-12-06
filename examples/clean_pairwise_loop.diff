@@ -1,0 +1,14 @@
+diff --git a/app/stats.py b/app/stats.py
+index d79af3a..209c6c2 100644
+--- a/app/stats.py
++++ b/app/stats.py
+@@ -4,4 +4,8 @@ def mean(values: list[float]) -> float:
+ 
+ def increasing_steps(values: list[float]) -> int:
+     """Count how many values are larger than the value just before them."""
+-    return sum(1 for a, b in zip(values, values[1:]) if b > a)
++    count = 0
++    for i in range(len(values) - 1):
++        if values[i + 1] > values[i]:
++            count += 1
++    return count

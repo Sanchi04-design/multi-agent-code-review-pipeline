@@ -1,0 +1,19 @@
+diff --git a/app/uploads.py b/app/uploads.py
+index 72cc8b1..3c137e5 100644
+--- a/app/uploads.py
++++ b/app/uploads.py
+@@ -1,8 +1,10 @@
+-import os
++from pathlib import Path
+ 
+-UPLOAD_DIR = "/srv/app/uploads"
++UPLOAD_DIR = Path("/srv/app/uploads").resolve()
+ 
+ 
+ def read_upload(name: str) -> bytes:
+-    with open(os.path.join(UPLOAD_DIR, name), "rb") as f:
+-        return f.read()
++    path = (UPLOAD_DIR / name).resolve()
++    if not path.is_relative_to(UPLOAD_DIR):
++        raise PermissionError("file is outside the upload directory")
++    return path.read_bytes()

@@ -1,0 +1,77 @@
+{
+  "case": "shell_injection",
+  "config": "graph-no-rag",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/files.py",
+      "line_start": 6,
+      "line_end": 6,
+      "category": "security",
+      "severity": "critical",
+      "confidence": 1.0,
+      "explanation": "Using subprocess.run with shell=True and formatting untrusted input ('path') directly into the shell command string introduces a command injection vulnerability.",
+      "suggested_fix": "out = subprocess.run([\"wc\", \"-l\", path], capture_output=True, text=True, check=True)",
+      "id": "a00c222dae12",
+      "source_tool": "bandit:B602"
+    }
+  ],
+  "pre_critic": [
+    {
+      "file": "app/files.py",
+      "line_start": 6,
+      "line_end": 6,
+      "category": "security",
+      "severity": "critical",
+      "confidence": 1.0,
+      "explanation": "Using subprocess.run with shell=True and formatting untrusted input ('path') directly into the shell command string introduces a command injection vulnerability.",
+      "suggested_fix": "out = subprocess.run([\"wc\", \"-l\", path], capture_output=True, text=True, check=True)",
+      "id": "a00c222dae12",
+      "source_tool": "bandit:B602"
+    }
+  ],
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 5,
+    "prompt_tokens": 2700,
+    "completion_tokens": 242,
+    "cost_usd": 0.001415,
+    "cost_known": true,
+    "by_name": {
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 474,
+        "completion_tokens": 5,
+        "cost_usd": 0.0001547
+      },
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 491,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001698
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 561,
+        "completion_tokens": 5,
+        "cost_usd": 0.0001808
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 603,
+        "completion_tokens": 148,
+        "cost_usd": 0.0005509
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 571,
+        "completion_tokens": 75,
+        "cost_usd": 0.0003588
+      }
+    }
+  },
+  "duration_s": 3.89,
+  "finished_at": "2026-12-06T11:54:16.510044Z"
+}

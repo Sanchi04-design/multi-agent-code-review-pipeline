@@ -1,0 +1,9 @@
+{
+  "kind": "bug",
+  "description": "Adding express shipping changes >= to >, so an order of exactly 50.00 pays shipping.",
+  "category": "logic",
+  "file": "app/shipping.py",
+  "lines": [
+    6
+  ]
+}

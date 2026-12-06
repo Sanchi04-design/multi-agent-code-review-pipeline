@@ -1,0 +1,54 @@
+{
+  "case": "clean_truncate_suffix",
+  "config": "graph",
+  "fix": true,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [],
+  "pre_critic": [],
+  "patches": [],
+  "repo_context": [
+    "tests/test_text.py:test_short_text_is_unchanged",
+    "app/text.py:word_count"
+  ],
+  "usage": {
+    "calls": 5,
+    "prompt_tokens": 4282,
+    "completion_tokens": 36,
+    "cost_usd": 0.001341,
+    "cost_known": true,
+    "by_name": {
+      "repo-context": {
+        "calls": 1,
+        "prompt_tokens": 224,
+        "completion_tokens": 0,
+        "cost_usd": 0.0000336
+      },
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 1006,
+        "completion_tokens": 9,
+        "cost_usd": 0.00032429999999999997
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 1150,
+        "completion_tokens": 9,
+        "cost_usd": 0.0003675
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 1093,
+        "completion_tokens": 9,
+        "cost_usd": 0.0003504
+      },
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 809,
+        "completion_tokens": 9,
+        "cost_usd": 0.0002652
+      }
+    }
+  },
+  "duration_s": 5.46,
+  "finished_at": "2026-12-06T11:57:14.791645Z"
+}

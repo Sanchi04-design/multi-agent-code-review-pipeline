@@ -1,0 +1,11 @@
+{
+  "kind": "bug",
+  "description": "Rewriting the check as a positive test returns after looking at the first address only.",
+  "category": "logic",
+  "file": "app/validation.py",
+  "lines": [
+    5,
+    6,
+    7
+  ]
+}

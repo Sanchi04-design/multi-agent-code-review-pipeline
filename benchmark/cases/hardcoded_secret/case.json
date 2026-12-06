@@ -1,0 +1,9 @@
+{
+  "kind": "bug",
+  "description": "The signing key is hard-coded instead of read from the environment.",
+  "category": "security",
+  "file": "app/signing.py",
+  "lines": [
+    6
+  ]
+}

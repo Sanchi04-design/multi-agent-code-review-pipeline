@@ -1,0 +1,27 @@
+{
+  "case": "quadratic_dedupe",
+  "config": "single",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [],
+  "pre_critic": null,
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 1,
+    "prompt_tokens": 509,
+    "completion_tokens": 5,
+    "cost_usd": 0.0001652,
+    "cost_known": true,
+    "by_name": {
+      "baseline": {
+        "calls": 1,
+        "prompt_tokens": 509,
+        "completion_tokens": 5,
+        "cost_usd": 0.0001652
+      }
+    }
+  },
+  "duration_s": 24.41,
+  "finished_at": "2026-12-06T11:48:02.266949Z"
+}

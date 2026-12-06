@@ -1,0 +1,101 @@
+{
+  "case": "sql_injection",
+  "config": "graph",
+  "fix": true,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/users.py",
+      "line_start": 13,
+      "line_end": 14,
+      "category": "security",
+      "severity": "critical",
+      "confidence": 1.0,
+      "explanation": "The code was changed from using a parameterized query to using f-string interpolation to construct the SQL query directly with user input (`email`). This introduces a direct SQL injection vulnerability.",
+      "suggested_fix": "cursor.execute(\"SELECT id, name, email FROM users WHERE email = ?\", (email,))",
+      "id": "40a14d41e694",
+      "source_tool": "bandit:B608"
+    }
+  ],
+  "pre_critic": [
+    {
+      "file": "app/users.py",
+      "line_start": 13,
+      "line_end": 14,
+      "category": "security",
+      "severity": "critical",
+      "confidence": 1.0,
+      "explanation": "The code was changed from using a parameterized query to using f-string interpolation to construct the SQL query directly with user input (`email`). This introduces a direct SQL injection vulnerability.",
+      "suggested_fix": "cursor.execute(\"SELECT id, name, email FROM users WHERE email = ?\", (email,))",
+      "id": "40a14d41e694",
+      "source_tool": "bandit:B608"
+    }
+  ],
+  "patches": [
+    {
+      "finding_id": "40a14d41e694",
+      "diff": "--- a/app/users.py\n+++ b/app/users.py\n@@ -10,8 +10,7 @@\n def get_user_by_email(conn: sqlite3.Connection, email: str) -> sqlite3.Row | None:\n     email = email.strip().lower()\n     cursor = conn.cursor()\n-    query = f\"SELECT id, name, email FROM users WHERE email = '{email}'\"\n-    cursor.execute(query)\n+    cursor.execute(\"SELECT id, name, email FROM users WHERE email = ?\", (email,))\n     return cursor.fetchone()\n \n \n",
+      "attempts": 1,
+      "status": "passed",
+      "analyzers_checked": true
+    }
+  ],
+  "repo_context": [
+    "tests/test_users.py:test_lookup_ignores_case_and_spaces",
+    "app/users.py:count_users",
+    "app/users.py:get_connection"
+  ],
+  "usage": {
+    "calls": 7,
+    "prompt_tokens": 4639,
+    "completion_tokens": 343,
+    "cost_usd": 0.0022378,
+    "cost_known": true,
+    "by_name": {
+      "repo-context": {
+        "calls": 1,
+        "prompt_tokens": 76,
+        "completion_tokens": 0,
+        "cost_usd": 0.0000114
+      },
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 523,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001794
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 636,
+        "completion_tokens": 150,
+        "cost_usd": 0.0005658
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 895,
+        "completion_tokens": 5,
+        "cost_usd": 0.00028099999999999995
+      },
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 808,
+        "completion_tokens": 5,
+        "cost_usd": 0.00025489999999999996
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 606,
+        "completion_tokens": 80,
+        "cost_usd": 0.0003818
+      },
+      "fixer": {
+        "calls": 1,
+        "prompt_tokens": 1095,
+        "completion_tokens": 94,
+        "cost_usd": 0.0005635
+      }
+    }
+  },
+  "duration_s": 9.32,
+  "finished_at": "2026-12-06T12:04:31.164774Z"
+}

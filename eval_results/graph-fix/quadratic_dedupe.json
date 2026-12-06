@@ -1,0 +1,130 @@
+{
+  "case": "quadratic_dedupe",
+  "config": "graph",
+  "fix": true,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/logs.py",
+      "line_start": 5,
+      "line_end": 6,
+      "category": "performance",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "Checking `line not in result` on a list inside a loop takes O(N) time per iteration, turning this function into a quadratic O(N^2) algorithm. Given that log files often have 100k+ lines, this will cause severe CPU usage and performance degradation.",
+      "suggested_fix": "Restore the `seen` set to check membership in O(1) time: `if line not in seen: seen.add(line); result.append(line)`",
+      "id": "37c9dd173a88",
+      "source_tool": null
+    },
+    {
+      "file": "app/logs.py",
+      "line_start": 5,
+      "line_end": 6,
+      "category": "style",
+      "severity": "low",
+      "confidence": 1.0,
+      "explanation": "Replacing the set lookup with a membership check on the list (line in result) changes the time complexity from O(N) to O(N^2), which is problematic given that the docstring states logs often have 100k+ lines.",
+      "suggested_fix": "Restore the 'seen' set to maintain O(N) performance.",
+      "id": "14ab0992b526",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": [
+    {
+      "file": "app/logs.py",
+      "line_start": 5,
+      "line_end": 6,
+      "category": "performance",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "Checking `line not in result` on a list inside a loop takes O(N) time per iteration, turning this function into a quadratic O(N^2) algorithm. Given that log files often have 100k+ lines, this will cause severe CPU usage and performance degradation.",
+      "suggested_fix": "Restore the `seen` set to check membership in O(1) time: `if line not in seen: seen.add(line); result.append(line)`",
+      "id": "37c9dd173a88",
+      "source_tool": null
+    },
+    {
+      "file": "app/logs.py",
+      "line_start": 5,
+      "line_end": 6,
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.95,
+      "explanation": "Replacing the set lookup with a membership check on the list (line in result) changes the time complexity from O(N) to O(N^2), which is problematic given that the docstring states logs often have 100k+ lines.",
+      "suggested_fix": "Restore the 'seen' set to maintain O(N) performance.",
+      "id": "14ab0992b526",
+      "source_tool": null
+    }
+  ],
+  "patches": [
+    {
+      "finding_id": "37c9dd173a88",
+      "diff": "--- a/app/logs.py\n+++ b/app/logs.py\n@@ -1,7 +1,9 @@\n def unique_lines(lines: list[str]) -> list[str]:\n     \"\"\"Log lines without repeats, first occurrence first. Logs often have 100k+ lines.\"\"\"\n+    seen: set[str] = set()\n     result: list[str] = []\n     for line in lines:\n-        if line not in result:\n+        if line not in seen:\n+            seen.add(line)\n             result.append(line)\n     return result\n",
+      "attempts": 1,
+      "status": "passed",
+      "analyzers_checked": true
+    },
+    {
+      "finding_id": "14ab0992b526",
+      "diff": "--- a/app/logs.py\n+++ b/app/logs.py\n@@ -1,7 +1,9 @@\n def unique_lines(lines: list[str]) -> list[str]:\n     \"\"\"Log lines without repeats, first occurrence first. Logs often have 100k+ lines.\"\"\"\n+    seen: set[str] = set()\n     result: list[str] = []\n     for line in lines:\n-        if line not in result:\n+        if line not in seen:\n+            seen.add(line)\n             result.append(line)\n     return result\n",
+      "attempts": 1,
+      "status": "passed",
+      "analyzers_checked": true
+    }
+  ],
+  "repo_context": [
+    "tests/test_logs.py:test_empty"
+  ],
+  "usage": {
+    "calls": 8,
+    "prompt_tokens": 4529,
+    "completion_tokens": 780,
+    "cost_usd": 0.0032983500000000002,
+    "cost_known": true,
+    "by_name": {
+      "repo-context": {
+        "calls": 1,
+        "prompt_tokens": 69,
+        "completion_tokens": 0,
+        "cost_usd": 0.00001035
+      },
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 612,
+        "completion_tokens": 5,
+        "cost_usd": 0.0001961
+      },
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 495,
+        "completion_tokens": 187,
+        "cost_usd": 0.000616
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 561,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001908
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 699,
+        "completion_tokens": 158,
+        "cost_usd": 0.0006047
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 767,
+        "completion_tokens": 147,
+        "cost_usd": 0.0005976
+      },
+      "fixer": {
+        "calls": 2,
+        "prompt_tokens": 1326,
+        "completion_tokens": 274,
+        "cost_usd": 0.0010828
+      }
+    }
+  },
+  "duration_s": 83.46,
+  "finished_at": "2026-12-06T12:04:04.856663Z"
+}

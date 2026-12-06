@@ -1,0 +1,10 @@
+diff --git a/app/grades.py b/app/grades.py
+index 44831d5..8f29f4e 100644
+--- a/app/grades.py
++++ b/app/grades.py
+@@ -2,4 +2,4 @@ def average(scores: list[int]) -> float:
+     """Mean score rounded to 2 decimals; 0.0 for no scores."""
+     if not scores:
+         return 0.0
+-    return round(sum(scores) // len(scores), 2)
++    return round(sum(scores) / len(scores), 2)

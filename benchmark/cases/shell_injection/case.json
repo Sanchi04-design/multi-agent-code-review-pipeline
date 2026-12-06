@@ -1,0 +1,9 @@
+{
+  "kind": "bug",
+  "description": "Line counting switched to a shell command built from the file path.",
+  "category": "security",
+  "file": "app/files.py",
+  "lines": [
+    6
+  ]
+}

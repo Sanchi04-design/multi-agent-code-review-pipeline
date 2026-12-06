@@ -1,0 +1,130 @@
+{
+  "case": "wrong_comparison",
+  "config": "graph",
+  "fix": true,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/shipping.py",
+      "line_start": 6,
+      "line_end": 6,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "The condition for free shipping changed from order_total >= FREE_SHIPPING_FROM to order_total > FREE_SHIPPING_FROM. An order of exactly 50.0 no longer gets free shipping, which violates the docstring stating 'Orders of 50.00 or more ship free' and regression tests expecting orders of 50.0 to ship free.",
+      "suggested_fix": "base = 0.0 if order_total >= FREE_SHIPPING_FROM else 4.99",
+      "id": "e59511fdffe5",
+      "source_tool": null
+    },
+    {
+      "file": "app/shipping.py",
+      "line_start": 6,
+      "line_end": 6,
+      "category": "style",
+      "severity": "low",
+      "confidence": 1.0,
+      "explanation": "The docstring states 'Orders of 50.00 or more ship free', but the code uses strict greater than (order_total > FREE_SHIPPING_FROM), meaning an order of exactly 50.00 will incorrectly be charged the flat 4.99 shipping fee instead of shipping free.",
+      "suggested_fix": "base = 0.0 if order_total >= FREE_SHIPPING_FROM else 4.99",
+      "id": "72e40ce65128",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": [
+    {
+      "file": "app/shipping.py",
+      "line_start": 6,
+      "line_end": 6,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "The condition for free shipping changed from order_total >= FREE_SHIPPING_FROM to order_total > FREE_SHIPPING_FROM. An order of exactly 50.0 no longer gets free shipping, which violates the docstring stating 'Orders of 50.00 or more ship free' and regression tests expecting orders of 50.0 to ship free.",
+      "suggested_fix": "base = 0.0 if order_total >= FREE_SHIPPING_FROM else 4.99",
+      "id": "e59511fdffe5",
+      "source_tool": null
+    },
+    {
+      "file": "app/shipping.py",
+      "line_start": 6,
+      "line_end": 6,
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.95,
+      "explanation": "The docstring states 'Orders of 50.00 or more ship free', but the code uses strict greater than (order_total > FREE_SHIPPING_FROM), meaning an order of exactly 50.00 will incorrectly be charged the flat 4.99 shipping fee instead of shipping free.",
+      "suggested_fix": "base = 0.0 if order_total >= FREE_SHIPPING_FROM else 4.99",
+      "id": "72e40ce65128",
+      "source_tool": null
+    }
+  ],
+  "patches": [
+    {
+      "finding_id": "e59511fdffe5",
+      "diff": "--- a/app/shipping.py\n+++ b/app/shipping.py\n@@ -3,5 +3,5 @@\n \n def shipping_cost(order_total: float, express: bool = False) -> float:\n     \"\"\"Orders of 50.00 or more ship free; others pay a flat 4.99. Express adds 10.00.\"\"\"\n-    base = 0.0 if order_total > FREE_SHIPPING_FROM else 4.99\n+    base = 0.0 if order_total >= FREE_SHIPPING_FROM else 4.99\n     return base + (10.0 if express else 0.0)\n",
+      "attempts": 1,
+      "status": "passed",
+      "analyzers_checked": true
+    },
+    {
+      "finding_id": "72e40ce65128",
+      "diff": "--- a/app/shipping.py\n+++ b/app/shipping.py\n@@ -3,5 +3,5 @@\n \n def shipping_cost(order_total: float, express: bool = False) -> float:\n     \"\"\"Orders of 50.00 or more ship free; others pay a flat 4.99. Express adds 10.00.\"\"\"\n-    base = 0.0 if order_total > FREE_SHIPPING_FROM else 4.99\n+    base = 0.0 if order_total >= FREE_SHIPPING_FROM else 4.99\n     return base + (10.0 if express else 0.0)\n",
+      "attempts": 1,
+      "status": "passed",
+      "analyzers_checked": true
+    }
+  ],
+  "repo_context": [
+    "tests/test_shipping.py:test_express_adds_ten"
+  ],
+  "usage": {
+    "calls": 8,
+    "prompt_tokens": 5277,
+    "completion_tokens": 770,
+    "cost_usd": 0.0034943000000000005,
+    "cost_known": true,
+    "by_name": {
+      "repo-context": {
+        "calls": 1,
+        "prompt_tokens": 92,
+        "completion_tokens": 0,
+        "cost_usd": 0.0000138
+      },
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 584,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001977
+      },
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 725,
+        "completion_tokens": 195,
+        "cost_usd": 0.000705
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 650,
+        "completion_tokens": 9,
+        "cost_usd": 0.0002175
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 812,
+        "completion_tokens": 182,
+        "cost_usd": 0.0006986000000000001
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 885,
+        "completion_tokens": 157,
+        "cost_usd": 0.0006580000000000001
+      },
+      "fixer": {
+        "calls": 2,
+        "prompt_tokens": 1529,
+        "completion_tokens": 218,
+        "cost_usd": 0.0010037000000000002
+      }
+    }
+  },
+  "duration_s": 8.89,
+  "finished_at": "2026-12-06T12:04:41.485768Z"
+}

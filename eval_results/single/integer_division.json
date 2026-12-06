@@ -1,0 +1,40 @@
+{
+  "case": "integer_division",
+  "config": "single",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/grades.py",
+      "line_start": 5,
+      "line_end": 5,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "Using integer division (`//`) before calculating the average destroys decimal precision (e.g., [4, 5] yields 4 // 2 = 2 instead of 4.5), and rounding an integer value to 2 decimal places is also wrong.",
+      "suggested_fix": "return round(sum(scores) / len(scores), 2)",
+      "id": "69ec033ce158",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": null,
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 1,
+    "prompt_tokens": 488,
+    "completion_tokens": 160,
+    "cost_usd": 0.0005464,
+    "cost_known": true,
+    "by_name": {
+      "baseline": {
+        "calls": 1,
+        "prompt_tokens": 488,
+        "completion_tokens": 160,
+        "cost_usd": 0.0005464
+      }
+    }
+  },
+  "duration_s": 1.28,
+  "finished_at": "2026-12-06T11:47:28.895511Z"
+}

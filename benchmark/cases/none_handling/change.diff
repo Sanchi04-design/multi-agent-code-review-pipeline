@@ -1,0 +1,13 @@
+diff --git a/app/profile.py b/app/profile.py
+index 264f605..dba9656 100644
+--- a/app/profile.py
++++ b/app/profile.py
+@@ -1,6 +1,4 @@
+ def display_name(user: dict[str, str]) -> str:
+-    """The user's nickname if they set one, else their name."""
++    """The user's nickname (title-cased) if they set one, else their name."""
+     nickname = user.get("nickname")
+-    if nickname:
+-        return nickname.strip()
+-    return user["name"].strip()
++    return nickname.strip().title() or user["name"].strip()

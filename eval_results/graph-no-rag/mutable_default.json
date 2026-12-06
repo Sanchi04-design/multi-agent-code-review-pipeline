@@ -1,0 +1,101 @@
+{
+  "case": "mutable_default",
+  "config": "graph-no-rag",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/tags.py",
+      "line_start": 1,
+      "line_end": 1,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "Using a mutable default argument (an empty list []) in Python causes the same list object to be shared across multiple function calls when no tags argument is provided. This leads to unexpected state accumulation over time.",
+      "suggested_fix": "def add_tag(tag: str, tags: list[str] | None = None) -> list[str]:",
+      "id": "b761d79eb1a6",
+      "source_tool": null
+    },
+    {
+      "file": "app/tags.py",
+      "line_start": 1,
+      "line_end": 1,
+      "category": "style",
+      "severity": "medium",
+      "confidence": 1.0,
+      "explanation": "Using a mutable default argument (an empty list []) in Python evaluates once at definition time, causing state to persist across calls. The original code correctly used None as the default and initialized a new list inside the function.",
+      "suggested_fix": "def add_tag(tag: str, tags: list[str] | None = None) -> list[str]:",
+      "id": "8f53890acee9",
+      "source_tool": "ruff:B006"
+    }
+  ],
+  "pre_critic": [
+    {
+      "file": "app/tags.py",
+      "line_start": 1,
+      "line_end": 1,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "Using a mutable default argument (an empty list []) in Python causes the same list object to be shared across multiple function calls when no tags argument is provided. This leads to unexpected state accumulation over time.",
+      "suggested_fix": "def add_tag(tag: str, tags: list[str] | None = None) -> list[str]:",
+      "id": "b761d79eb1a6",
+      "source_tool": null
+    },
+    {
+      "file": "app/tags.py",
+      "line_start": 1,
+      "line_end": 1,
+      "category": "style",
+      "severity": "medium",
+      "confidence": 1.0,
+      "explanation": "Using a mutable default argument (an empty list []) in Python evaluates once at definition time, causing state to persist across calls. The original code correctly used None as the default and initialized a new list inside the function.",
+      "suggested_fix": "def add_tag(tag: str, tags: list[str] | None = None) -> list[str]:",
+      "id": "8f53890acee9",
+      "source_tool": "ruff:B006"
+    }
+  ],
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 5,
+    "prompt_tokens": 2833,
+    "completion_tokens": 446,
+    "cost_usd": 0.0019649,
+    "cost_known": true,
+    "by_name": {
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 486,
+        "completion_tokens": 5,
+        "cost_usd": 0.0001583
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 552,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001881
+      },
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 469,
+        "completion_tokens": 157,
+        "cost_usd": 0.0005332000000000001
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 596,
+        "completion_tokens": 130,
+        "cost_usd": 0.0005038
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 730,
+        "completion_tokens": 145,
+        "cost_usd": 0.0005815
+      }
+    }
+  },
+  "duration_s": 4.23,
+  "finished_at": "2026-12-06T11:52:13.554747Z"
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "bug",
+  "description": "The download helper drops its check that the file stays inside the folder.",
+  "category": "security",
+  "file": "app/downloads.py",
+  "lines": [
+    8,
+    9
+  ]
+}

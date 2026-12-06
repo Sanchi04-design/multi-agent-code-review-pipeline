@@ -1,0 +1,101 @@
+{
+  "case": "wrong_comparison",
+  "config": "graph-no-rag",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/shipping.py",
+      "line_start": 6,
+      "line_end": 6,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "The condition changed from 'order_total >= FREE_SHIPPING_FROM' to 'order_total > FREE_SHIPPING_FROM', introducing a boundary error where orders totaling exactly 50.0 no longer qualify for free shipping.",
+      "suggested_fix": "base = 0.0 if order_total >= FREE_SHIPPING_FROM else 4.99",
+      "id": "02334ed2f7ee",
+      "source_tool": null
+    },
+    {
+      "file": "app/shipping.py",
+      "line_start": 6,
+      "line_end": 6,
+      "category": "style",
+      "severity": "low",
+      "confidence": 1.0,
+      "explanation": "The condition order_total > FREE_SHIPPING_FROM uses strictly greater than (>), whereas the docstring and previous implementation state that orders of 50.00 or more ship free (>=). This creates a contradiction between the code and the documentation for orders exactly equal to 50.0.",
+      "suggested_fix": "base = 0.0 if order_total >= FREE_SHIPPING_FROM else 4.99",
+      "id": "2d108d7b1012",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": [
+    {
+      "file": "app/shipping.py",
+      "line_start": 6,
+      "line_end": 6,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "The condition changed from 'order_total >= FREE_SHIPPING_FROM' to 'order_total > FREE_SHIPPING_FROM', introducing a boundary error where orders totaling exactly 50.0 no longer qualify for free shipping.",
+      "suggested_fix": "base = 0.0 if order_total >= FREE_SHIPPING_FROM else 4.99",
+      "id": "02334ed2f7ee",
+      "source_tool": null
+    },
+    {
+      "file": "app/shipping.py",
+      "line_start": 6,
+      "line_end": 6,
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.95,
+      "explanation": "The condition order_total > FREE_SHIPPING_FROM uses strictly greater than (>), whereas the docstring and previous implementation state that orders of 50.00 or more ship free (>=). This creates a contradiction between the code and the documentation for orders exactly equal to 50.0.",
+      "suggested_fix": "base = 0.0 if order_total >= FREE_SHIPPING_FROM else 4.99",
+      "id": "2d108d7b1012",
+      "source_tool": null
+    }
+  ],
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 5,
+    "prompt_tokens": 3309,
+    "completion_tokens": 508,
+    "cost_usd": 0.0022627000000000003,
+    "cost_known": true,
+    "by_name": {
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 584,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001977
+      },
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 567,
+        "completion_tokens": 164,
+        "cost_usd": 0.0005801000000000001
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 650,
+        "completion_tokens": 9,
+        "cost_usd": 0.0002175
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 654,
+        "completion_tokens": 179,
+        "cost_usd": 0.0006437000000000001
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 854,
+        "completion_tokens": 147,
+        "cost_usd": 0.0006237
+      }
+    }
+  },
+  "duration_s": 4.61,
+  "finished_at": "2026-12-06T11:55:09.455361Z"
+}

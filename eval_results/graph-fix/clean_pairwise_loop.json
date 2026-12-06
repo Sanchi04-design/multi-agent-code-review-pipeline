@@ -1,0 +1,100 @@
+{
+  "case": "clean_pairwise_loop",
+  "config": "graph",
+  "fix": true,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/stats.py",
+      "line_start": 7,
+      "line_end": 11,
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.9,
+      "explanation": "The newly introduced manual loop is more verbose and less idiomatic than the previous generator expression using zip, which is standard Python for pairwise iteration.",
+      "suggested_fix": "return sum(1 for a, b in zip(values, values[1:]) if b > a)",
+      "id": "6a949836a4d0",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": [
+    {
+      "file": "app/stats.py",
+      "line_start": 7,
+      "line_end": 11,
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.95,
+      "explanation": "The newly introduced manual loop is more verbose and less idiomatic than the previous generator expression using zip, which is standard Python for pairwise iteration.",
+      "suggested_fix": "return sum(1 for a, b in zip(values, values[1:]) if b > a)",
+      "id": "6a949836a4d0",
+      "source_tool": null
+    }
+  ],
+  "patches": [
+    {
+      "finding_id": "6a949836a4d0",
+      "diff": "--- a/app/stats.py\n+++ b/app/stats.py\n@@ -4,8 +4,5 @@\n \n def increasing_steps(values: list[float]) -> int:\n     \"\"\"Count how many values are larger than the value just before them.\"\"\"\n-    count = 0\n-    for i in range(len(values) - 1):\n-        if values[i + 1] > values[i]:\n-            count += 1\n-    return count\n+    from itertools import pairwise\n+    return sum(1 for a, b in pairwise(values) if b > a)\n",
+      "attempts": 2,
+      "status": "passed",
+      "analyzers_checked": true
+    }
+  ],
+  "repo_context": [
+    "tests/test_stats.py:test_increasing_steps",
+    "app/stats.py:mean"
+  ],
+  "usage": {
+    "calls": 8,
+    "prompt_tokens": 4862,
+    "completion_tokens": 476,
+    "cost_usd": 0.00263765,
+    "cost_known": true,
+    "by_name": {
+      "repo-context": {
+        "calls": 1,
+        "prompt_tokens": 73,
+        "completion_tokens": 0,
+        "cost_usd": 0.00001095
+      },
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 510,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001755
+      },
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 690,
+        "completion_tokens": 9,
+        "cost_usd": 0.0002295
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 576,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001953
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 777,
+        "completion_tokens": 143,
+        "cost_usd": 0.0005906
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 585,
+        "completion_tokens": 76,
+        "cost_usd": 0.0003655
+      },
+      "fixer": {
+        "calls": 2,
+        "prompt_tokens": 1651,
+        "completion_tokens": 230,
+        "cost_usd": 0.0010703000000000002
+      }
+    }
+  },
+  "duration_s": 8.42,
+  "finished_at": "2026-12-06T11:55:40.928325Z"
+}

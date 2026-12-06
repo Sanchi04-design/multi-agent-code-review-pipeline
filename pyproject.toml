@@ -1,0 +1,79 @@
+[project]
+name = "code-review-pipeline"
+version = "0.1.0"
+description = "Multi-agent AI code review that finds issues, writes fixes, verifies them in a sandbox and posts only verified results."
+readme = "README.md"
+requires-python = ">=3.12"
+# Runtime dependencies are added only when a step needs them.
+dependencies = [
+    "celery[redis]>=5.7.0",
+    "fastapi>=0.165.2",
+    "langgraph>=1.2.25",
+    "litellm>=1.112.2",
+    "mcp>=2.3.0",
+    "openai>=3.65.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.1",
+    "opentelemetry-sdk>=1.46.1",
+    "psycopg[binary]>=3.3.9",
+    "pydantic>=2.14.4",
+    "pygithub>=2.11.0",
+    "python-dotenv>=1.2.4",
+    "tenacity>=9.2.1",
+    "unidiff>=1.0.1",
+    "uvicorn>=0.55.0",
+]
+
+[project.scripts]
+review = "code_review_pipeline.cli:main"
+review-pr = "code_review_pipeline.cli:pr_main"
+index-repo = "code_review_pipeline.cli:index_main"
+run-eval = "code_review_pipeline.evaluation:run_main"
+eval-report = "code_review_pipeline.evaluation:report_main"
+codereview-mcp = "code_review_pipeline.mcp_server:main"
+static-analysis-mcp = "code_review_pipeline.static_analysis_mcp:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "httpx>=0.29.0",
+    "celery-types>=0.26.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Live tests call the real API and cost money; docker tests start real containers.
+# Both are excluded by default. Run them on purpose: uv run pytest -m live / -m docker
+addopts = "-ra -m 'not live and not docker and not postgres'"
+markers = [
+    "live: calls the real LLM API (opt-in: uv run pytest -m live)",
+    "docker: starts real sandbox containers (opt-in: uv run pytest -m docker)",
+    "postgres: uses a real Postgres at TEST_DATABASE_URL (opt-in: uv run pytest -m postgres)",
+]
+filterwarnings = [
+    # Noise from LiteLLM's own Pydantic types, not from our code.
+    "ignore:Items? .* (is|are) using the `ReadOnly` qualifier:UserWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["docs", "examples", "benchmark"]  # docs; examples and benchmark cases are code under review, kept as-is
+
+[tool.ruff.lint]
+# E/F: pycodestyle + pyflakes, I: import sorting, B: bugbear, UP: modern syntax, ANN: type hints
+select = ["E", "F", "I", "B", "UP", "ANN"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ANN"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["code_review_pipeline"]
+mypy_path = "src"

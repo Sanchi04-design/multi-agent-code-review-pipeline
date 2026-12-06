@@ -1,0 +1,9 @@
+{
+  "kind": "bug",
+  "description": "Title-casing nicknames calls .strip() on a nickname that may be missing (None).",
+  "category": "logic",
+  "file": "app/profile.py",
+  "lines": [
+    4
+  ]
+}

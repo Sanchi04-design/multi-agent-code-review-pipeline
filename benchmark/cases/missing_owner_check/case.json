@@ -1,0 +1,11 @@
+{
+  "kind": "bug",
+  "description": "Adding an audit log to delete() also drops the owner/admin permission check.",
+  "category": "security",
+  "file": "app/documents.py",
+  "lines": [
+    21,
+    22,
+    23
+  ]
+}

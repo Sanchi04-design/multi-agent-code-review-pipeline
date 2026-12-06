@@ -1,0 +1,9 @@
+{
+  "kind": "bug",
+  "description": "Session cookies switched from JSON to pickle, so a client-supplied cookie is unpickled.",
+  "category": "security",
+  "file": "app/session.py",
+  "lines": [
+    12
+  ]
+}

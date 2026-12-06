@@ -1,0 +1,40 @@
+{
+  "case": "loop_early_return",
+  "config": "single",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/validation.py",
+      "line_start": 5,
+      "line_end": 7,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "The loop checks only the first email in the list and immediately returns True or False on the first iteration, rather than checking every email in the list as the function docstring and name specify.",
+      "suggested_fix": "if not local or \".\" not in domain or \"@\" in domain: return False",
+      "id": "ab8ed006097f",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": null,
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 1,
+    "prompt_tokens": 508,
+    "completion_tokens": 149,
+    "cost_usd": 0.0005249,
+    "cost_known": true,
+    "by_name": {
+      "baseline": {
+        "calls": 1,
+        "prompt_tokens": 508,
+        "completion_tokens": 149,
+        "cost_usd": 0.0005249
+      }
+    }
+  },
+  "duration_s": 1.09,
+  "finished_at": "2026-12-06T11:47:29.990159Z"
+}

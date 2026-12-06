@@ -1,0 +1,125 @@
+{
+  "case": "quadratic_dedupe",
+  "config": "graph-no-rag",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/logs.py",
+      "line_start": 5,
+      "line_end": 6,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "Checking `line not in result` on a list takes O(N) time per iteration, turning this function into O(N^2) time complexity. Given that the docstring states logs often have 100k+ lines, this change will cause severe performance degradation and potential timeouts/CPU spikes for large log files.",
+      "suggested_fix": "Restore the use of a `set` to track seen lines in O(1) time.",
+      "id": "28e8d71c2592",
+      "source_tool": null
+    },
+    {
+      "file": "app/logs.py",
+      "line_start": 5,
+      "line_end": 6,
+      "category": "performance",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "Checking `line not in result` on a list inside a loop creates an O(N^2) quadratic algorithm. Given that logs often have 100k+ lines as stated in the docstring, this will cause severe performance degradation and CPU spiking compared to the removed O(1) set lookup.",
+      "suggested_fix": "Restore the `seen` set for O(1) lookups: `seen = set()`, check `if line not in seen: seen.add(line); result.append(line)`.",
+      "id": "9d4ec626c46c",
+      "source_tool": null
+    },
+    {
+      "file": "app/logs.py",
+      "line_start": 5,
+      "line_end": 6,
+      "category": "style",
+      "severity": "low",
+      "confidence": 1.0,
+      "explanation": "Replacing a set lookup with a linear search in a list (line not in result) changes the time complexity from O(1) per lookup to O(N), resulting in O(N^2) overall performance. Given the docstring mentions logs often have 100k+ lines, this creates a severe performance bottleneck and the variable name 'result' is misleading as it is now being used for membership testing like a set.",
+      "suggested_fix": "Restore the 'seen' set for O(1) membership checks.",
+      "id": "267dae26deab",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": [
+    {
+      "file": "app/logs.py",
+      "line_start": 5,
+      "line_end": 6,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "Checking `line not in result` on a list takes O(N) time per iteration, turning this function into O(N^2) time complexity. Given that the docstring states logs often have 100k+ lines, this change will cause severe performance degradation and potential timeouts/CPU spikes for large log files.",
+      "suggested_fix": "Restore the use of a `set` to track seen lines in O(1) time.",
+      "id": "28e8d71c2592",
+      "source_tool": null
+    },
+    {
+      "file": "app/logs.py",
+      "line_start": 5,
+      "line_end": 6,
+      "category": "performance",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "Checking `line not in result` on a list inside a loop creates an O(N^2) quadratic algorithm. Given that logs often have 100k+ lines as stated in the docstring, this will cause severe performance degradation and CPU spiking compared to the removed O(1) set lookup.",
+      "suggested_fix": "Restore the `seen` set for O(1) lookups: `seen = set()`, check `if line not in seen: seen.add(line); result.append(line)`.",
+      "id": "9d4ec626c46c",
+      "source_tool": null
+    },
+    {
+      "file": "app/logs.py",
+      "line_start": 5,
+      "line_end": 6,
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.95,
+      "explanation": "Replacing a set lookup with a linear search in a list (line not in result) changes the time complexity from O(1) per lookup to O(N), resulting in O(N^2) overall performance. Given the docstring mentions logs often have 100k+ lines, this creates a severe performance bottleneck and the variable name 'result' is misleading as it is now being used for membership testing like a set.",
+      "suggested_fix": "Restore the 'seen' set for O(1) membership checks.",
+      "id": "267dae26deab",
+      "source_tool": null
+    }
+  ],
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 5,
+    "prompt_tokens": 3082,
+    "completion_tokens": 807,
+    "cost_usd": 0.0029421000000000004,
+    "cost_known": true,
+    "by_name": {
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 495,
+        "completion_tokens": 196,
+        "cost_usd": 0.0006385000000000001
+      },
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 478,
+        "completion_tokens": 177,
+        "cost_usd": 0.0005859
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 561,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001908
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 565,
+        "completion_tokens": 195,
+        "cost_usd": 0.000657
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 983,
+        "completion_tokens": 230,
+        "cost_usd": 0.0008699000000000001
+      }
+    }
+  },
+  "duration_s": 4.71,
+  "finished_at": "2026-12-06T11:54:12.616707Z"
+}

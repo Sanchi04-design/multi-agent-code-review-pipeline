@@ -1,0 +1,40 @@
+{
+  "case": "mutable_default",
+  "config": "single",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/tags.py",
+      "line_start": 1,
+      "line_end": 1,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "Using a mutable default argument (a list []) in Python causes the same list instance to be shared across function calls, leading to state persistence bugs.",
+      "suggested_fix": "def add_tag(tag: str, tags: list[str] | None = None) -> list[str]:",
+      "id": "56903e791957",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": null,
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 1,
+    "prompt_tokens": 500,
+    "completion_tokens": 146,
+    "cost_usd": 0.000515,
+    "cost_known": true,
+    "by_name": {
+      "baseline": {
+        "calls": 1,
+        "prompt_tokens": 500,
+        "completion_tokens": 146,
+        "cost_usd": 0.000515
+      }
+    }
+  },
+  "duration_s": 1.21,
+  "finished_at": "2026-12-06T11:47:32.432061Z"
+}

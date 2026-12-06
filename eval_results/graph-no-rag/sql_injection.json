@@ -1,0 +1,101 @@
+{
+  "case": "sql_injection",
+  "config": "graph-no-rag",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/users.py",
+      "line_start": 13,
+      "line_end": 14,
+      "category": "security",
+      "severity": "critical",
+      "confidence": 1.0,
+      "explanation": "SQL injection vulnerability introduced by switching from a parameterized query to string interpolation with untrusted user input ('email'). An attacker could supply malicious input to manipulate the SQL query.",
+      "suggested_fix": "cursor.execute(\"SELECT id, name, email FROM users WHERE email = ?\", (email,))",
+      "id": "a8badcf968d0",
+      "source_tool": "bandit:B608"
+    },
+    {
+      "file": "app/users.py",
+      "line_start": 13,
+      "line_end": 14,
+      "category": "style",
+      "severity": "critical",
+      "confidence": 1.0,
+      "explanation": "The code was changed from a parameterized query to an unparameterized f-string query, which introduces a SQL injection vulnerability.",
+      "suggested_fix": "cursor.execute(\"SELECT id, name, email FROM users WHERE email = ?\", (email,))",
+      "id": "02a9bc2c9c0c",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": [
+    {
+      "file": "app/users.py",
+      "line_start": 13,
+      "line_end": 14,
+      "category": "security",
+      "severity": "critical",
+      "confidence": 1.0,
+      "explanation": "SQL injection vulnerability introduced by switching from a parameterized query to string interpolation with untrusted user input ('email'). An attacker could supply malicious input to manipulate the SQL query.",
+      "suggested_fix": "cursor.execute(\"SELECT id, name, email FROM users WHERE email = ?\", (email,))",
+      "id": "a8badcf968d0",
+      "source_tool": "bandit:B608"
+    },
+    {
+      "file": "app/users.py",
+      "line_start": 13,
+      "line_end": 14,
+      "category": "style",
+      "severity": "critical",
+      "confidence": 1.0,
+      "explanation": "The code was changed from a parameterized query to an unparameterized f-string query, which introduces a SQL injection vulnerability.",
+      "suggested_fix": "cursor.execute(\"SELECT id, name, email FROM users WHERE email = ?\", (email,))",
+      "id": "02a9bc2c9c0c",
+      "source_tool": null
+    }
+  ],
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 5,
+    "prompt_tokens": 2995,
+    "completion_tokens": 439,
+    "cost_usd": 0.001996,
+    "cost_known": true,
+    "by_name": {
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 506,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001743
+      },
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 523,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001794
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 636,
+        "completion_tokens": 148,
+        "cost_usd": 0.0005608000000000001
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 593,
+        "completion_tokens": 140,
+        "cost_usd": 0.0005279
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 737,
+        "completion_tokens": 133,
+        "cost_usd": 0.0005536
+      }
+    }
+  },
+  "duration_s": 48.33,
+  "finished_at": "2026-12-06T11:55:04.843286Z"
+}

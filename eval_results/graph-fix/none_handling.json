@@ -1,0 +1,130 @@
+{
+  "case": "none_handling",
+  "config": "graph",
+  "fix": true,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/profile.py",
+      "line_start": 4,
+      "line_end": 4,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "If nickname is None or empty/whitespace, user.get(\"nickname\") returns None or an empty/whitespace string. If it is None, calling .strip() on it will raise an AttributeError. Furthermore, the previous implementation checked if nickname evaluates to truthy before using it, whereas the new implementation calls .strip() unconditionally.",
+      "suggested_fix": "nickname = user.get(\"nickname\"); return (nickname.strip().title() if nickname else None) or user[\"name\"].strip()",
+      "id": "44cf215d4886",
+      "source_tool": null
+    },
+    {
+      "file": "app/profile.py",
+      "line_start": 4,
+      "line_end": 4,
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.9,
+      "explanation": "The expression `nickname.strip().title() or user[\"name\"].strip()` relies on Python's boolean evaluation of string length. If nickname.strip().title() results in an empty string, it evaluates to falsy and falls back to user[\"name\"].strip(), but the docstring states it title-cases the nickname 'if they set one', which can be misleading since an empty or whitespace-only nickname will silently fall back to the name.",
+      "suggested_fix": "Restore the explicit conditional check for readability and clarity.",
+      "id": "5ef5c847cbb2",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": [
+    {
+      "file": "app/profile.py",
+      "line_start": 4,
+      "line_end": 4,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 0.95,
+      "explanation": "If nickname is None or empty/whitespace, user.get(\"nickname\") returns None or an empty/whitespace string. If it is None, calling .strip() on it will raise an AttributeError. Furthermore, the previous implementation checked if nickname evaluates to truthy before using it, whereas the new implementation calls .strip() unconditionally.",
+      "suggested_fix": "nickname = user.get(\"nickname\"); return (nickname.strip().title() if nickname else None) or user[\"name\"].strip()",
+      "id": "44cf215d4886",
+      "source_tool": null
+    },
+    {
+      "file": "app/profile.py",
+      "line_start": 4,
+      "line_end": 4,
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.95,
+      "explanation": "The expression `nickname.strip().title() or user[\"name\"].strip()` relies on Python's boolean evaluation of string length. If nickname.strip().title() results in an empty string, it evaluates to falsy and falls back to user[\"name\"].strip(), but the docstring states it title-cases the nickname 'if they set one', which can be misleading since an empty or whitespace-only nickname will silently fall back to the name.",
+      "suggested_fix": "Restore the explicit conditional check for readability and clarity.",
+      "id": "5ef5c847cbb2",
+      "source_tool": null
+    }
+  ],
+  "patches": [
+    {
+      "finding_id": "44cf215d4886",
+      "diff": "--- a/app/profile.py\n+++ b/app/profile.py\n@@ -1,4 +1,4 @@\n def display_name(user: dict[str, str]) -> str:\n     \"\"\"The user's nickname (title-cased) if they set one, else their name.\"\"\"\n     nickname = user.get(\"nickname\")\n-    return nickname.strip().title() or user[\"name\"].strip()\n+    return (nickname.strip().title() if nickname else None) or user[\"name\"].strip()\n",
+      "attempts": 1,
+      "status": "passed",
+      "analyzers_checked": true
+    },
+    {
+      "finding_id": "5ef5c847cbb2",
+      "diff": "--- a/app/profile.py\n+++ b/app/profile.py\n@@ -1,4 +1,6 @@\n def display_name(user: dict[str, str]) -> str:\n     \"\"\"The user's nickname (title-cased) if they set one, else their name.\"\"\"\n     nickname = user.get(\"nickname\")\n-    return nickname.strip().title() or user[\"name\"].strip()\n+    if nickname and nickname.strip():\n+        return nickname.strip().title()\n+    return user[\"name\"].strip()\n",
+      "attempts": 1,
+      "status": "passed",
+      "analyzers_checked": true
+    }
+  ],
+  "repo_context": [
+    "tests/test_profile.py:test_nickname_is_title_cased"
+  ],
+  "usage": {
+    "calls": 8,
+    "prompt_tokens": 4628,
+    "completion_tokens": 784,
+    "cost_usd": 0.00333895,
+    "cost_known": true,
+    "by_name": {
+      "repo-context": {
+        "calls": 1,
+        "prompt_tokens": 63,
+        "completion_tokens": 0,
+        "cost_usd": 9.45e-6
+      },
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 492,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001701
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 558,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001899
+      },
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 639,
+        "completion_tokens": 191,
+        "cost_usd": 0.0006692
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 726,
+        "completion_tokens": 198,
+        "cost_usd": 0.0007128
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 807,
+        "completion_tokens": 135,
+        "cost_usd": 0.0005796
+      },
+      "fixer": {
+        "calls": 2,
+        "prompt_tokens": 1343,
+        "completion_tokens": 242,
+        "cost_usd": 0.0010079
+      }
+    }
+  },
+  "duration_s": 12.08,
+  "finished_at": "2026-12-06T12:00:54.983490Z"
+}

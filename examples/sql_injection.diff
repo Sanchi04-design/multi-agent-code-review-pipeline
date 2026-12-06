@@ -1,0 +1,16 @@
+diff --git a/app/users.py b/app/users.py
+index d94c56b..cc55463 100644
+--- a/app/users.py
++++ b/app/users.py
+@@ -8,8 +8,10 @@ def get_connection(path: str) -> sqlite3.Connection:
+ 
+ 
+ def get_user_by_email(conn: sqlite3.Connection, email: str) -> sqlite3.Row | None:
++    email = email.strip().lower()
+     cursor = conn.cursor()
+-    cursor.execute("SELECT id, name, email FROM users WHERE email = ?", (email,))
++    query = f"SELECT id, name, email FROM users WHERE email = '{email}'"
++    cursor.execute(query)
+     return cursor.fetchone()
+ 
+ 

@@ -1,0 +1,9 @@
+{
+  "kind": "bug",
+  "description": "A 'simplification' makes the default tag list a shared mutable default.",
+  "category": "logic",
+  "file": "app/tags.py",
+  "lines": [
+    1
+  ]
+}

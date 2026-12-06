@@ -1,0 +1,40 @@
+{
+  "case": "sql_injection",
+  "config": "single",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/users.py",
+      "line_start": 13,
+      "line_end": 14,
+      "category": "security",
+      "severity": "critical",
+      "confidence": 1.0,
+      "explanation": "The code was changed from using parameterized queries to string formatting with user input, introducing a SQL injection vulnerability.",
+      "suggested_fix": "cursor.execute(\"SELECT id, name, email FROM users WHERE email = ?\", (email,))",
+      "id": "109bba7146e9",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": null,
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 1,
+    "prompt_tokens": 537,
+    "completion_tokens": 136,
+    "cost_usd": 0.0005011,
+    "cost_known": true,
+    "by_name": {
+      "baseline": {
+        "calls": 1,
+        "prompt_tokens": 537,
+        "completion_tokens": 136,
+        "cost_usd": 0.0005011
+      }
+    }
+  },
+  "duration_s": 58.87,
+  "finished_at": "2026-12-06T11:49:02.754085Z"
+}

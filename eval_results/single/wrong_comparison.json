@@ -1,0 +1,40 @@
+{
+  "case": "wrong_comparison",
+  "config": "single",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/shipping.py",
+      "line_start": 6,
+      "line_end": 6,
+      "category": "logic",
+      "severity": "medium",
+      "confidence": 1.0,
+      "explanation": "The condition for free shipping was changed from 'order_total >= FREE_SHIPPING_FROM' to 'order_total > FREE_SHIPPING_FROM'. This means an order total of exactly 50.0 no longer gets free shipping, which contradicts the docstring and the previous implementation.",
+      "suggested_fix": "base = 0.0 if order_total >= FREE_SHIPPING_FROM else 4.99",
+      "id": "a3344eecae21",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": null,
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 1,
+    "prompt_tokens": 598,
+    "completion_tokens": 176,
+    "cost_usd": 0.0006194,
+    "cost_known": true,
+    "by_name": {
+      "baseline": {
+        "calls": 1,
+        "prompt_tokens": 598,
+        "completion_tokens": 176,
+        "cost_usd": 0.0006194
+      }
+    }
+  },
+  "duration_s": 1.43,
+  "finished_at": "2026-12-06T11:49:04.182883Z"
+}

@@ -1,0 +1,77 @@
+{
+  "case": "pickle_session",
+  "config": "graph-no-rag",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/session.py",
+      "line_start": 12,
+      "line_end": 12,
+      "category": "security",
+      "severity": "critical",
+      "confidence": 1.0,
+      "explanation": "Using pickle.loads to deserialize session data from user-supplied cookies allows arbitrary code execution (RCE) if an attacker crafts a malicious pickled payload.",
+      "suggested_fix": "Use a safe serialization format such as json instead of pickle.",
+      "id": "4aec0c53f5c5",
+      "source_tool": "bandit:B301"
+    }
+  ],
+  "pre_critic": [
+    {
+      "file": "app/session.py",
+      "line_start": 12,
+      "line_end": 12,
+      "category": "security",
+      "severity": "critical",
+      "confidence": 1.0,
+      "explanation": "Using pickle.loads to deserialize session data from user-supplied cookies allows arbitrary code execution (RCE) if an attacker crafts a malicious pickled payload.",
+      "suggested_fix": "Use a safe serialization format such as json instead of pickle.",
+      "id": "4aec0c53f5c5",
+      "source_tool": "bandit:B301"
+    }
+  ],
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 5,
+    "prompt_tokens": 3509,
+    "completion_tokens": 233,
+    "cost_usd": 0.0016351999999999998,
+    "cost_known": true,
+    "by_name": {
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 639,
+        "completion_tokens": 9,
+        "cost_usd": 0.0002142
+      },
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 622,
+        "completion_tokens": 9,
+        "cost_usd": 0.0002091
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 794,
+        "completion_tokens": 135,
+        "cost_usd": 0.0005757
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 749,
+        "completion_tokens": 9,
+        "cost_usd": 0.0002472
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 705,
+        "completion_tokens": 71,
+        "cost_usd": 0.000389
+      }
+    }
+  },
+  "duration_s": 3.99,
+  "finished_at": "2026-12-06T11:54:07.909686Z"
+}

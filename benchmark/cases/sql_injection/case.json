@@ -1,0 +1,10 @@
+{
+  "kind": "bug",
+  "description": "User lookup builds its SQL with an f-string from the email (SQL injection).",
+  "category": "security",
+  "file": "app/users.py",
+  "lines": [
+    13,
+    14
+  ]
+}

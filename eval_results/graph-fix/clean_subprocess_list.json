@@ -1,0 +1,53 @@
+{
+  "case": "clean_subprocess_list",
+  "config": "graph",
+  "fix": true,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [],
+  "pre_critic": [],
+  "patches": [],
+  "repo_context": [
+    "tests/test_archive.py:test_archives_the_folder"
+  ],
+  "usage": {
+    "calls": 5,
+    "prompt_tokens": 4515,
+    "completion_tokens": 36,
+    "cost_usd": 0.0014111999999999998,
+    "cost_known": true,
+    "by_name": {
+      "repo-context": {
+        "calls": 1,
+        "prompt_tokens": 222,
+        "completion_tokens": 0,
+        "cost_usd": 0.000033299999999999996
+      },
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 1083,
+        "completion_tokens": 9,
+        "cost_usd": 0.0003474
+      },
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 881,
+        "completion_tokens": 9,
+        "cost_usd": 0.0002868
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 1170,
+        "completion_tokens": 9,
+        "cost_usd": 0.00037349999999999997
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 1159,
+        "completion_tokens": 9,
+        "cost_usd": 0.0003702
+      }
+    }
+  },
+  "duration_s": 3.38,
+  "finished_at": "2026-12-06T11:57:07.586229Z"
+}

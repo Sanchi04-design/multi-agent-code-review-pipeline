@@ -1,0 +1,45 @@
+{
+  "case": "clean_truncate_suffix",
+  "config": "graph-no-rag",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [],
+  "pre_critic": [],
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 4,
+    "prompt_tokens": 3630,
+    "completion_tokens": 32,
+    "cost_usd": 0.001169,
+    "cost_known": true,
+    "by_name": {
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 809,
+        "completion_tokens": 9,
+        "cost_usd": 0.0002652
+      },
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 792,
+        "completion_tokens": 9,
+        "cost_usd": 0.0002601
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 1150,
+        "completion_tokens": 5,
+        "cost_usd": 0.00035749999999999996
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 879,
+        "completion_tokens": 9,
+        "cost_usd": 0.0002862
+      }
+    }
+  },
+  "duration_s": 3.79,
+  "finished_at": "2026-12-06T11:51:06.762849Z"
+}

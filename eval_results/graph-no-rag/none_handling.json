@@ -1,0 +1,76 @@
+{
+  "case": "none_handling",
+  "config": "graph-no-rag",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [],
+  "pre_critic": [
+    {
+      "file": "app/profile.py",
+      "line_start": 2,
+      "line_end": 2,
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.9,
+      "explanation": "The docstring claims the nickname is title-cased, but the code actually title-cases it and falls back to user['name'] if the title-cased nickname is empty, which can be misleading or confusing.",
+      "suggested_fix": "Update the docstring or logic to clearly separate the fallback behavior from the transformation.",
+      "id": "6b51842aa153",
+      "source_tool": null
+    },
+    {
+      "file": "app/profile.py",
+      "line_start": 4,
+      "line_end": 4,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "Calling `.strip()` and `.title()` directly on the `nickname` variable returned by `user.get(\"nickname\")` assumes `nickname` is a string. If `nickname` is `None` or not set in the dictionary, `user.get(\"nickname\")` returns `None`, leading to an AttributeError.",
+      "suggested_fix": "return nickname.strip().title() if nickname else user[\"name\"].strip()",
+      "id": "f41e8b341d1d",
+      "source_tool": null
+    }
+  ],
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 5,
+    "prompt_tokens": 2837,
+    "completion_tokens": 502,
+    "cost_usd": 0.0021061,
+    "cost_known": true,
+    "by_name": {
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 475,
+        "completion_tokens": 176,
+        "cost_usd": 0.0005825
+      },
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 492,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001701
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 558,
+        "completion_tokens": 5,
+        "cost_usd": 0.0001799
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 562,
+        "completion_tokens": 152,
+        "cost_usd": 0.0005486
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 750,
+        "completion_tokens": 160,
+        "cost_usd": 0.000625
+      }
+    }
+  },
+  "duration_s": 4.4,
+  "finished_at": "2026-12-06T11:53:08.006082Z"
+}

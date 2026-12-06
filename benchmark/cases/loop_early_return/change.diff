@@ -1,0 +1,14 @@
+diff --git a/app/validation.py b/app/validation.py
+index 573ca07..359ad37 100644
+--- a/app/validation.py
++++ b/app/validation.py
+@@ -2,6 +2,7 @@ def all_valid_emails(emails: list[str]) -> bool:
+     """True if every address has a local part, one @, and a dot in the domain."""
+     for email in emails:
+         local, _, domain = email.partition("@")
+-        if not local or "." not in domain or "@" in domain:
+-            return False
++        if local and "." in domain and "@" not in domain:
++            return True
++        return False
+     return True

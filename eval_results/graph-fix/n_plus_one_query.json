@@ -1,0 +1,161 @@
+{
+  "case": "n_plus_one_query",
+  "config": "graph",
+  "fix": true,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/orders.py",
+      "line_start": 6,
+      "line_end": 13,
+      "category": "logic",
+      "severity": "medium",
+      "confidence": 0.95,
+      "explanation": "The new implementation of order_totals completely omits customers who have no orders (amount amounts is empty), changing the original behavior where customers without orders might be included or at least altering how sums are computed. More importantly, it performs N+1 queries per customer instead of a single JOIN, which fails to match the expected return set if tests or callers expect all customers or specific behavior, and introduces performance and correctness discrepancies.",
+      "suggested_fix": "Restore the single JOIN query or ensure customers without orders are handled correctly according to requirements.",
+      "id": "e9fb40286fe9",
+      "source_tool": null
+    },
+    {
+      "file": "app/orders.py",
+      "line_start": 6,
+      "line_end": 13,
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.9,
+      "explanation": "The implementation was refactored from a single efficient SQL aggregation query with a JOIN into an N+1 query pattern (iterating over all customers and querying orders individually for each). This reduces readability and performance significantly, contradicting the module docstring indicating thousands of customers.",
+      "suggested_fix": "Revert to the original SQL query with GROUP BY.",
+      "id": "3f7b82401a81",
+      "source_tool": null
+    },
+    {
+      "file": "app/orders.py",
+      "line_start": 7,
+      "line_end": 12,
+      "category": "performance",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "The code was refactored from a single efficient JOIN with GROUP BY into an N+1 query pattern where a separate query for orders is executed inside a loop for every single customer (thousands of customers). This will cause significant database I/O overhead and performance degradation at realistic scales.",
+      "suggested_fix": "Revert to using a single SQL query with JOIN and GROUP BY.",
+      "id": "19cade29c649",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": [
+    {
+      "file": "app/orders.py",
+      "line_start": 6,
+      "line_end": 13,
+      "category": "logic",
+      "severity": "medium",
+      "confidence": 0.95,
+      "explanation": "The new implementation of order_totals completely omits customers who have no orders (amount amounts is empty), changing the original behavior where customers without orders might be included or at least altering how sums are computed. More importantly, it performs N+1 queries per customer instead of a single JOIN, which fails to match the expected return set if tests or callers expect all customers or specific behavior, and introduces performance and correctness discrepancies.",
+      "suggested_fix": "Restore the single JOIN query or ensure customers without orders are handled correctly according to requirements.",
+      "id": "e9fb40286fe9",
+      "source_tool": null
+    },
+    {
+      "file": "app/orders.py",
+      "line_start": 6,
+      "line_end": 13,
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.99,
+      "explanation": "The implementation was refactored from a single efficient SQL aggregation query with a JOIN into an N+1 query pattern (iterating over all customers and querying orders individually for each). This reduces readability and performance significantly, contradicting the module docstring indicating thousands of customers.",
+      "suggested_fix": "Revert to the original SQL query with GROUP BY.",
+      "id": "3f7b82401a81",
+      "source_tool": null
+    },
+    {
+      "file": "app/orders.py",
+      "line_start": 7,
+      "line_end": 12,
+      "category": "performance",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "The code was refactored from a single efficient JOIN with GROUP BY into an N+1 query pattern where a separate query for orders is executed inside a loop for every single customer (thousands of customers). This will cause significant database I/O overhead and performance degradation at realistic scales.",
+      "suggested_fix": "Revert to using a single SQL query with JOIN and GROUP BY.",
+      "id": "19cade29c649",
+      "source_tool": null
+    }
+  ],
+  "patches": [
+    {
+      "finding_id": "e9fb40286fe9",
+      "diff": "--- a/app/orders.py\n+++ b/app/orders.py\n@@ -3,11 +3,10 @@\n \n def order_totals(conn: sqlite3.Connection) -> dict[str, float]:\n     \"\"\"Total order amount per customer, for the monthly report (thousands of customers).\"\"\"\n-    totals: dict[str, float] = {}\n-    for customer_id, name in conn.execute(\"SELECT id, name FROM customers\").fetchall():\n-        amounts = conn.execute(\n-            \"SELECT amount FROM orders WHERE customer_id = ?\", (customer_id,)\n-        ).fetchall()\n-        if amounts:\n-            totals[name] = sum(amount for (amount,) in amounts)\n-    return totals\n+    query = \"\"\"\n+        SELECT c.name, COALESCE(SUM(o.amount), 0.0)\n+        FROM customers c\n+        LEFT JOIN orders o ON o.customer_id = c.id\n+        GROUP BY c.id, c.name\n+    \"\"\"\n+    return {name: total for name, total in conn.execute(query).fetchall() if total > 0.0}\n",
+      "attempts": 1,
+      "status": "passed",
+      "analyzers_checked": true
+    },
+    {
+      "finding_id": "3f7b82401a81",
+      "diff": "--- a/app/orders.py\n+++ b/app/orders.py\n@@ -3,11 +3,7 @@\n \n def order_totals(conn: sqlite3.Connection) -> dict[str, float]:\n     \"\"\"Total order amount per customer, for the monthly report (thousands of customers).\"\"\"\n-    totals: dict[str, float] = {}\n-    for customer_id, name in conn.execute(\"SELECT id, name FROM customers\").fetchall():\n-        amounts = conn.execute(\n-            \"SELECT amount FROM orders WHERE customer_id = ?\", (customer_id,)\n-        ).fetchall()\n-        if amounts:\n-            totals[name] = sum(amount for (amount,) in amounts)\n-    return totals\n+    cursor = conn.execute(\n+        \"SELECT c.name, SUM(o.amount) FROM customers c JOIN orders o ON c.id = o.customer_id GROUP BY c.id, c.name\"\n+    )\n+    return {name: total for name, total in cursor.fetchall()}\n",
+      "attempts": 1,
+      "status": "passed",
+      "analyzers_checked": true
+    },
+    {
+      "finding_id": "19cade29c649",
+      "diff": "--- a/app/orders.py\n+++ b/app/orders.py\n@@ -3,11 +3,10 @@\n \n def order_totals(conn: sqlite3.Connection) -> dict[str, float]:\n     \"\"\"Total order amount per customer, for the monthly report (thousands of customers).\"\"\"\n-    totals: dict[str, float] = {}\n-    for customer_id, name in conn.execute(\"SELECT id, name FROM customers\").fetchall():\n-        amounts = conn.execute(\n-            \"SELECT amount FROM orders WHERE customer_id = ?\", (customer_id,)\n-        ).fetchall()\n-        if amounts:\n-            totals[name] = sum(amount for (amount,) in amounts)\n-    return totals\n+    query = \"\"\"\n+        SELECT c.name, SUM(o.amount)\n+        FROM customers c\n+        JOIN orders o ON c.id = o.customer_id\n+        GROUP BY c.id, c.name\n+    \"\"\"\n+    return {name: total for name, total in conn.execute(query).fetchall()}\n",
+      "attempts": 1,
+      "status": "passed",
+      "analyzers_checked": true
+    }
+  ],
+  "repo_context": [
+    "tests/test_orders.py:test_totals_per_customer"
+  ],
+  "usage": {
+    "calls": 9,
+    "prompt_tokens": 6779,
+    "completion_tokens": 1416,
+    "cost_usd": 0.005555849999999999,
+    "cost_known": true,
+    "by_name": {
+      "repo-context": {
+        "calls": 1,
+        "prompt_tokens": 119,
+        "completion_tokens": 0,
+        "cost_usd": 0.00001785
+      },
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 617,
+        "completion_tokens": 163,
+        "cost_usd": 0.0005926
+      },
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 769,
+        "completion_tokens": 195,
+        "cost_usd": 0.0007182
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 683,
+        "completion_tokens": 9,
+        "cost_usd": 0.0002274
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 856,
+        "completion_tokens": 157,
+        "cost_usd": 0.0006493
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 1051,
+        "completion_tokens": 207,
+        "cost_usd": 0.0008328000000000001
+      },
+      "fixer": {
+        "calls": 3,
+        "prompt_tokens": 2684,
+        "completion_tokens": 685,
+        "cost_usd": 0.0025177
+      }
+    }
+  },
+  "duration_s": 21.94,
+  "finished_at": "2026-12-06T12:00:42.091851Z"
+}

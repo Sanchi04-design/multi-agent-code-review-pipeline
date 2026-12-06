@@ -1,0 +1,10 @@
+{
+  "kind": "bug",
+  "description": "Pagination rewritten as a loop that reads one item past the page.",
+  "category": "logic",
+  "file": "app/pagination.py",
+  "lines": [
+    14,
+    15
+  ]
+}

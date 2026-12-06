@@ -1,0 +1,40 @@
+{
+  "case": "shell_injection",
+  "config": "single",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/files.py",
+      "line_start": 6,
+      "line_end": 6,
+      "category": "security",
+      "severity": "critical",
+      "confidence": 1.0,
+      "explanation": "Using shell=True with an untrusted 'path' parameter introduces a severe shell injection vulnerability. An attacker can supply a malicious filename containing shell metacharacters to execute arbitrary commands.",
+      "suggested_fix": "out = subprocess.run([\"wc\", \"-l\", path], capture_output=True, text=True, check=True)",
+      "id": "833e55833fa2",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": null,
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 1,
+    "prompt_tokens": 505,
+    "completion_tokens": 156,
+    "cost_usd": 0.0005415000000000001,
+    "cost_known": true,
+    "by_name": {
+      "baseline": {
+        "calls": 1,
+        "prompt_tokens": 505,
+        "completion_tokens": 156,
+        "cost_usd": 0.0005415000000000001
+      }
+    }
+  },
+  "duration_s": 1.62,
+  "finished_at": "2026-12-06T11:48:03.887564Z"
+}

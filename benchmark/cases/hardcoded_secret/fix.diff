@@ -1,0 +1,16 @@
+diff --git a/app/signing.py b/app/signing.py
+index 61480cf..be4b376 100644
+--- a/app/signing.py
++++ b/app/signing.py
+@@ -1,9 +1,10 @@
+ import hashlib
+ import hmac
++import os
+ 
+ 
+ def _key() -> bytes:
+-    return b"prod-signing-key-7f3a9c"
++    return os.environ["SIGNING_KEY"].encode()
+ 
+ 
+ def sign(message: str) -> str:

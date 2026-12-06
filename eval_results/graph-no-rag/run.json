@@ -1,0 +1,5 @@
+{
+  "config": "graph-no-rag",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite"
+}

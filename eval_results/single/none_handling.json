@@ -1,0 +1,40 @@
+{
+  "case": "none_handling",
+  "config": "single",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/profile.py",
+      "line_start": 4,
+      "line_end": 4,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 0.95,
+      "explanation": "If nickname is present but consists only of whitespace (e.g. '   '), nickname.strip() becomes an empty string. In Python, '' .title() is '', and '' or user[\"name\"].strip() evaluates to the fallback user[\"name\"].strip(). However, if nickname is None, calling .strip() on it will raise an AttributeError.",
+      "suggested_fix": "return nickname.strip().title() if nickname else user[\"name\"].strip()",
+      "id": "9dea1f6bff02",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": null,
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 1,
+    "prompt_tokens": 506,
+    "completion_tokens": 186,
+    "cost_usd": 0.0006168,
+    "cost_known": true,
+    "by_name": {
+      "baseline": {
+        "calls": 1,
+        "prompt_tokens": 506,
+        "completion_tokens": 186,
+        "cost_usd": 0.0006168
+      }
+    }
+  },
+  "duration_s": 1.33,
+  "finished_at": "2026-12-06T11:47:34.686879Z"
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "bug",
+  "description": "The report runs one orders query per customer instead of one grouped query.",
+  "category": "performance",
+  "file": "app/orders.py",
+  "lines": [
+    7,
+    8,
+    9
+  ],
+  "tests_catch_bug": false
+}

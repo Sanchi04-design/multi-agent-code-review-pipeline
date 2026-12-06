@@ -1,0 +1,4 @@
+{
+  "kind": "clean",
+  "description": "Fixes a path traversal with resolve() + is_relative_to(); a security-looking change that is correct."
+}

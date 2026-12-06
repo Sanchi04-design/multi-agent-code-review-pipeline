@@ -1,0 +1,36 @@
+diff --git a/app/archive.py b/app/archive.py
+index 092f9d8..956aa69 100644
+--- a/app/archive.py
++++ b/app/archive.py
+@@ -1,6 +1,10 @@
+ import subprocess
+ 
+ 
+-def make_archive(folder: str, dest: str) -> None:
+-    """Create a .tar.gz of `folder` at `dest`."""
+-    subprocess.run(["tar", "-czf", dest, folder], check=True)
++def make_archive(folder: str, dest: str, exclude: list[str] | None = None) -> None:
++    """Create a .tar.gz of `folder` at `dest`, leaving out files matching `exclude` globs."""
++    args = ["tar", "-czf", dest]
++    for pattern in exclude or []:
++        args.append(f"--exclude={pattern}")
++    args += ["--", folder]
++    subprocess.run(args, check=True)
+diff --git a/tests/test_archive.py b/tests/test_archive.py
+index 33bbfea..21957b5 100644
+--- a/tests/test_archive.py
++++ b/tests/test_archive.py
+@@ -15,3 +15,13 @@ def test_archives_the_folder(tmp_path: Path) -> None:
+     (folder / "a.txt").write_text("a")
+     make_archive(str(folder), str(tmp_path / "out.tar.gz"))
+     assert "a.txt" in names(tmp_path / "out.tar.gz")
++
++
++def test_exclude_patterns(tmp_path: Path) -> None:
++    folder = tmp_path / "data"
++    folder.mkdir()
++    (folder / "a.txt").write_text("a")
++    (folder / "b.log").write_text("b")
++    make_archive(str(folder), str(tmp_path / "out.tar.gz"), exclude=["*.log", "x; rm -rf ~"])
++    assert names(tmp_path / "out.tar.gz") >= {"a.txt"}
++    assert "b.log" not in names(tmp_path / "out.tar.gz")

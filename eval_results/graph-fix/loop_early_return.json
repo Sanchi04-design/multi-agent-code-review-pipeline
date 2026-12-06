@@ -1,0 +1,130 @@
+{
+  "case": "loop_early_return",
+  "config": "graph",
+  "fix": true,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/validation.py",
+      "line_start": 3,
+      "line_end": 8,
+      "category": "style",
+      "severity": "low",
+      "confidence": 1.0,
+      "explanation": "The logic inside the loop returns on the very first element, meaning the function only ever checks the first email in the list and ignores the rest.",
+      "suggested_fix": "Invert the condition and return False early if invalid, or return the accumulated check across all items.",
+      "id": "55e678a377c0",
+      "source_tool": "ruff:SIM103"
+    },
+    {
+      "file": "app/validation.py",
+      "line_start": 5,
+      "line_end": 7,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "The loop checks only the first email in the list and immediately returns True or False on line 6 or 7, entirely failing to iterate through the rest of the emails in the input list.",
+      "suggested_fix": "Restore the logic to check invalid conditions and return False early, only returning True after the loop completes.",
+      "id": "0f2d64863a5c",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": [
+    {
+      "file": "app/validation.py",
+      "line_start": 3,
+      "line_end": 8,
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.95,
+      "explanation": "The logic inside the loop returns on the very first element, meaning the function only ever checks the first email in the list and ignores the rest.",
+      "suggested_fix": "Invert the condition and return False early if invalid, or return the accumulated check across all items.",
+      "id": "55e678a377c0",
+      "source_tool": "ruff:SIM103"
+    },
+    {
+      "file": "app/validation.py",
+      "line_start": 5,
+      "line_end": 7,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "The loop checks only the first email in the list and immediately returns True or False on line 6 or 7, entirely failing to iterate through the rest of the emails in the input list.",
+      "suggested_fix": "Restore the logic to check invalid conditions and return False early, only returning True after the loop completes.",
+      "id": "0f2d64863a5c",
+      "source_tool": null
+    }
+  ],
+  "patches": [
+    {
+      "finding_id": "55e678a377c0",
+      "diff": "--- a/app/validation.py\n+++ b/app/validation.py\n@@ -2,7 +2,6 @@\n     \"\"\"True if every address has a local part, one @, and a dot in the domain.\"\"\"\n     for email in emails:\n         local, _, domain = email.partition(\"@\")\n-        if local and \".\" in domain and \"@\" not in domain:\n-            return True\n-        return False\n+        if not (local and \".\" in domain and \"@\" not in domain):\n+            return False\n     return True\n",
+      "attempts": 1,
+      "status": "passed",
+      "analyzers_checked": true
+    },
+    {
+      "finding_id": "0f2d64863a5c",
+      "diff": "--- a/app/validation.py\n+++ b/app/validation.py\n@@ -2,7 +2,6 @@\n     \"\"\"True if every address has a local part, one @, and a dot in the domain.\"\"\"\n     for email in emails:\n         local, _, domain = email.partition(\"@\")\n-        if local and \".\" in domain and \"@\" not in domain:\n-            return True\n-        return False\n+        if not (local and \".\" in domain and \"@\" not in domain):\n+            return False\n     return True\n",
+      "attempts": 1,
+      "status": "passed",
+      "analyzers_checked": true
+    }
+  ],
+  "repo_context": [
+    "tests/test_validation.py:test_all_valid"
+  ],
+  "usage": {
+    "calls": 8,
+    "prompt_tokens": 4665,
+    "completion_tokens": 733,
+    "cost_usd": 0.0032195500000000003,
+    "cost_known": true,
+    "by_name": {
+      "repo-context": {
+        "calls": 1,
+        "prompt_tokens": 83,
+        "completion_tokens": 0,
+        "cost_usd": 0.00001245
+      },
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 494,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001707
+      },
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 632,
+        "completion_tokens": 150,
+        "cost_usd": 0.0005646
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 560,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001905
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 756,
+        "completion_tokens": 141,
+        "cost_usd": 0.0005793
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 714,
+        "completion_tokens": 149,
+        "cost_usd": 0.0005867000000000001
+      },
+      "fixer": {
+        "calls": 2,
+        "prompt_tokens": 1426,
+        "completion_tokens": 275,
+        "cost_usd": 0.0011153
+      }
+    }
+  },
+  "duration_s": 10.24,
+  "finished_at": "2026-12-06T11:58:38.423880Z"
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "bug",
+  "description": "Deduplication checks membership in the growing result list (quadratic on big logs).",
+  "category": "performance",
+  "file": "app/logs.py",
+  "lines": [
+    5
+  ],
+  "tests_catch_bug": false
+}

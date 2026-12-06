@@ -1,0 +1,4 @@
+{
+  "kind": "clean",
+  "description": "Rewrites a zip() over neighbours as range(len(values) - 1): looks off-by-one, is correct."
+}

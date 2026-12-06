@@ -1,0 +1,130 @@
+{
+  "case": "mutable_default",
+  "config": "graph",
+  "fix": true,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/tags.py",
+      "line_start": 1,
+      "line_end": 1,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "Using a mutable default argument `[]` in Python causes the same list object to be shared across multiple function calls when the `tags` argument is omitted, leading to state persistence bugs between calls.",
+      "suggested_fix": "def add_tag(tag: str, tags: list[str] | None = None) -> list[str]:",
+      "id": "641c666c6163",
+      "source_tool": null
+    },
+    {
+      "file": "app/tags.py",
+      "line_start": 1,
+      "line_end": 1,
+      "category": "style",
+      "severity": "low",
+      "confidence": 1.0,
+      "explanation": "Using a mutable default argument (`[]`) in Python leads to shared state across function calls, which is a common footgun and violates Python best practices.",
+      "suggested_fix": "def add_tag(tag: str, tags: list[str] | None = None) -> list[str]:",
+      "id": "225bdd2fc520",
+      "source_tool": "ruff:B006"
+    }
+  ],
+  "pre_critic": [
+    {
+      "file": "app/tags.py",
+      "line_start": 1,
+      "line_end": 1,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "Using a mutable default argument `[]` in Python causes the same list object to be shared across multiple function calls when the `tags` argument is omitted, leading to state persistence bugs between calls.",
+      "suggested_fix": "def add_tag(tag: str, tags: list[str] | None = None) -> list[str]:",
+      "id": "641c666c6163",
+      "source_tool": null
+    },
+    {
+      "file": "app/tags.py",
+      "line_start": 1,
+      "line_end": 1,
+      "category": "style",
+      "severity": "low",
+      "confidence": 1.0,
+      "explanation": "Using a mutable default argument (`[]`) in Python leads to shared state across function calls, which is a common footgun and violates Python best practices.",
+      "suggested_fix": "def add_tag(tag: str, tags: list[str] | None = None) -> list[str]:",
+      "id": "225bdd2fc520",
+      "source_tool": "ruff:B006"
+    }
+  ],
+  "patches": [
+    {
+      "finding_id": "641c666c6163",
+      "diff": "--- a/app/tags.py\n+++ b/app/tags.py\n@@ -1,5 +1,7 @@\n-def add_tag(tag: str, tags: list[str] = []) -> list[str]:\n+def add_tag(tag: str, tags: list[str] | None = None) -> list[str]:\n     \"\"\"Return the tag list with `tag` added (a new list if none is given).\"\"\"\n+    if tags is None:\n+        tags = []\n     if tag not in tags:\n         tags.append(tag)\n     return tags\n",
+      "attempts": 1,
+      "status": "passed",
+      "analyzers_checked": true
+    },
+    {
+      "finding_id": "225bdd2fc520",
+      "diff": "--- a/app/tags.py\n+++ b/app/tags.py\n@@ -1,5 +1,7 @@\n-def add_tag(tag: str, tags: list[str] = []) -> list[str]:\n+def add_tag(tag: str, tags: list[str] | None = None) -> list[str]:\n     \"\"\"Return the tag list with `tag` added (a new list if none is given).\"\"\"\n+    if tags is None:\n+        tags = []\n     if tag not in tags:\n         tags.append(tag)\n     return tags\n",
+      "attempts": 1,
+      "status": "passed",
+      "analyzers_checked": true
+    }
+  ],
+  "repo_context": [
+    "tests/test_tags.py:test_adds_to_a_given_list"
+  ],
+  "usage": {
+    "calls": 8,
+    "prompt_tokens": 4536,
+    "completion_tokens": 875,
+    "cost_usd": 0.0035390000000000005,
+    "cost_known": true,
+    "by_name": {
+      "repo-context": {
+        "calls": 1,
+        "prompt_tokens": 62,
+        "completion_tokens": 0,
+        "cost_usd": 9.299999999999999e-6
+      },
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 629,
+        "completion_tokens": 156,
+        "cost_usd": 0.0005787
+      },
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 486,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001683
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 552,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001881
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 756,
+        "completion_tokens": 147,
+        "cost_usd": 0.0005943000000000001
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 716,
+        "completion_tokens": 137,
+        "cost_usd": 0.0005573
+      },
+      "fixer": {
+        "calls": 2,
+        "prompt_tokens": 1335,
+        "completion_tokens": 417,
+        "cost_usd": 0.0014430000000000003
+      }
+    }
+  },
+  "duration_s": 74.77,
+  "finished_at": "2026-12-06T12:00:19.420917Z"
+}

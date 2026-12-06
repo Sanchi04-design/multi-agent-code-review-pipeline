@@ -1,0 +1,37 @@
+diff --git a/app/user_list.py b/app/user_list.py
+index a145a89..ced55d7 100644
+--- a/app/user_list.py
++++ b/app/user_list.py
+@@ -1,7 +1,13 @@
+ import sqlite3
+ 
++SORTABLE_COLUMNS = {"name", "created_at"}
+ 
+-def list_users(conn: sqlite3.Connection, limit: int = 50) -> list[sqlite3.Row]:
++
++def list_users(
++    conn: sqlite3.Connection, limit: int = 50, sort_by: str = "name"
++) -> list[sqlite3.Row]:
++    if sort_by not in SORTABLE_COLUMNS:
++        raise ValueError(f"cannot sort by {sort_by!r}")
+     return conn.execute(
+-        "SELECT id, name, created_at FROM users ORDER BY name LIMIT ?", (limit,)
++        f"SELECT id, name, created_at FROM users ORDER BY {sort_by} LIMIT ?", (limit,)
+     ).fetchall()
+diff --git a/tests/test_user_list.py b/tests/test_user_list.py
+index 7b4a12e..df4bb3c 100644
+--- a/tests/test_user_list.py
++++ b/tests/test_user_list.py
+@@ -23,3 +23,12 @@ def test_sorted_by_name(conn: sqlite3.Connection) -> None:
+ 
+ def test_limit(conn: sqlite3.Connection) -> None:
+     assert len(list_users(conn, limit=2)) == 2
++
++
++def test_sorted_by_created_at(conn: sqlite3.Connection) -> None:
++    assert [r["name"] for r in list_users(conn, sort_by="created_at")] == ["Cara", "Bo", "Abe"]
++
++
++def test_unknown_column_is_rejected(conn: sqlite3.Connection) -> None:
++    with pytest.raises(ValueError):
++        list_users(conn, sort_by="name; DROP TABLE users")

@@ -1,0 +1,9 @@
+{
+  "kind": "bug",
+  "description": "Rounding the average also switches / to //, dropping the fraction.",
+  "category": "logic",
+  "file": "app/grades.py",
+  "lines": [
+    5
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "kind": "clean",
+  "description": "Adds an optional suffix to truncate(); correct and backward compatible."
+}

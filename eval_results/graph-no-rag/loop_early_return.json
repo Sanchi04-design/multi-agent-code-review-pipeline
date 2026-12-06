@@ -1,0 +1,101 @@
+{
+  "case": "loop_early_return",
+  "config": "graph-no-rag",
+  "fix": false,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "findings": [
+    {
+      "file": "app/validation.py",
+      "line_start": 3,
+      "line_end": 8,
+      "category": "style",
+      "severity": "low",
+      "confidence": 1.0,
+      "explanation": "The loop checks only the first email in the list and returns immediately on the first iteration, completely ignoring all subsequent emails.",
+      "suggested_fix": "Restore the logic to check all emails or invert the condition to return False early when an invalid email is encountered.",
+      "id": "c9dd4b220939",
+      "source_tool": "ruff:SIM103"
+    },
+    {
+      "file": "app/validation.py",
+      "line_start": 5,
+      "line_end": 7,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "The loop checks only the first email in the list and immediately returns True or False, ignoring all subsequent emails.",
+      "suggested_fix": "if not (local and '.' in domain and '@' not in domain): return False",
+      "id": "2f7cc88f259f",
+      "source_tool": null
+    }
+  ],
+  "pre_critic": [
+    {
+      "file": "app/validation.py",
+      "line_start": 3,
+      "line_end": 8,
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.95,
+      "explanation": "The loop checks only the first email in the list and returns immediately on the first iteration, completely ignoring all subsequent emails.",
+      "suggested_fix": "Restore the logic to check all emails or invert the condition to return False early when an invalid email is encountered.",
+      "id": "c9dd4b220939",
+      "source_tool": "ruff:SIM103"
+    },
+    {
+      "file": "app/validation.py",
+      "line_start": 5,
+      "line_end": 7,
+      "category": "logic",
+      "severity": "high",
+      "confidence": 1.0,
+      "explanation": "The loop checks only the first email in the list and immediately returns True or False, ignoring all subsequent emails.",
+      "suggested_fix": "if not (local and '.' in domain and '@' not in domain): return False",
+      "id": "2f7cc88f259f",
+      "source_tool": null
+    }
+  ],
+  "patches": [],
+  "repo_context": [],
+  "usage": {
+    "calls": 5,
+    "prompt_tokens": 2822,
+    "completion_tokens": 424,
+    "cost_usd": 0.0019066,
+    "cost_known": true,
+    "by_name": {
+      "logic": {
+        "calls": 1,
+        "prompt_tokens": 477,
+        "completion_tokens": 131,
+        "cost_usd": 0.00047060000000000005
+      },
+      "security": {
+        "calls": 1,
+        "prompt_tokens": 560,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001905
+      },
+      "performance": {
+        "calls": 1,
+        "prompt_tokens": 494,
+        "completion_tokens": 9,
+        "cost_usd": 0.0001707
+      },
+      "style": {
+        "calls": 1,
+        "prompt_tokens": 601,
+        "completion_tokens": 138,
+        "cost_usd": 0.0005253
+      },
+      "critic": {
+        "calls": 1,
+        "prompt_tokens": 690,
+        "completion_tokens": 137,
+        "cost_usd": 0.0005495000000000001
+      }
+    }
+  },
+  "duration_s": 50.07,
+  "finished_at": "2026-12-06T11:52:04.511949Z"
+}
